@@ -600,7 +600,7 @@ def page_method(r, gate, changed):
 
 
 # ---------------------------------------------------------------- document viewer
-DOCS = {"video-1-script": "Video 1 script", "video-2-script": "Video 2 script", "video-3-script": "Video 3 script",
+DOCS = {"video-1-script": "Video 1 script", "video-2-script": "Video 2 script", "video-3-script": "Video 3 script", "visual-aids": "Visual aids in order",
         "decision-memo": "Decision memo", "validation-and-ai-use": "Validation and AI use",
         "locked-changed-input": "Locked Changed-Input Record", "methodology": "Methodology",
         "source-register": "Source register", "launch-post": "Launch post draft", "manifest": "Manifest",

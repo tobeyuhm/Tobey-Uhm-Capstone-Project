@@ -5,6 +5,9 @@ Limit 8:00. Target 7:00 (about 950 spoken words). **Opens with the app running l
 The AI-run and locked-test paragraphs were filled from the records on December 10, 2026. Read
 them against the app before recording and put them in your own words.
 
+Screen-share cues are in capitals: [SHARE SCREEN - Aid N.N] means switch to that browser tab; [STOP SHARING] means back to face only. The aids are listed in order, with addresses, in `docs/visual-aids.md`.
+
+
 | Time | Section |
 |---|---|
 | 0:00 | Two statements over the live app |
@@ -19,7 +22,7 @@ them against the app before recording and put them in your own words.
 
 ---
 
-**0:00 - Statements** [app page 1 on screen, live]
+**0:00 - Statements** [SCREEN SHARE ON before recording starts - Aid 3.1: app page 1, live]
 
 Good morning. I'm Tobey Uhm, lead analyst. This is the system running live.
 
@@ -29,7 +32,7 @@ and scripts. Inside the system, a Purdue GenAI Studio model classifies sentences
 filings. Its output is used only after my guards and my review. The analysis and the decision are
 mine. Meridian is a fictional client. This is education, not investment advice.
 
-**0:25 - The recommendation** [page 1, decision box]
+**0:25 - The recommendation** [SHARE SCREEN - Aid 3.1: page 1, decision box]
 
 The question is whether the reserve should hold Joby Aviation stock.
 
@@ -37,7 +40,7 @@ My recommendation has two parts. One: defer. Hold zero percent Joby until specif
 met. Two, on the system itself: approve it, for one use only. Screening and capping a
 single-company position. Not for setting the whole allocation.
 
-**1:00 - The corporate view** [click page 2]
+**1:00 - The corporate view** [SHARE SCREEN - Aid 3.2: click page 2]
 
 Joby reported 55 million dollars of revenue last quarter. 53 million came from Blade, the
 helicopter business it bought. Revenue from passengers on Joby's own aircraft was zero.
@@ -49,7 +52,7 @@ test. It is not a long runway.
 [scroll to dilution] In my base case Joby needs about 5 billion dollars of new equity before it
 funds itself. Today's shareholders would own about 42 percent of the company afterwards.
 
-**2:00 - The valuation, and a changed input** [click page 3]
+**2:00 - The valuation, and a changed input** [SHARE SCREEN - Aid 3.3: click page 3]
 
 Three scenarios. If certification slips two years, the equity is worth nothing. My base case is
 12 cents a share. My bull case is 3.37. The stock closed at 4.02. That is above my bull case.
@@ -64,7 +67,7 @@ above 75 percent of base value and no certificate is evidenced.
 
 [click Reset to baseline]
 
-**3:10 - The portfolio, and where the models disagree** [click page 4]
+**3:10 - The portfolio, and where the models disagree** [SHARE SCREEN - Aid 3.4: click page 4]
 
 Four portfolios under the mandate. All four hold zero Joby: 80 percent T-bills, 20 percent global
 stocks, 6.76 percent expected return.
@@ -72,7 +75,7 @@ stocks, 6.76 percent expected return.
 I want to be direct about this. The optimizer was never going to buy Joby. It minimises
 volatility. So the two models agree, but for different reasons.
 
-[click page 5, satellite table]
+[SHARE SCREEN - Aid 3.5: click page 5, satellite table]
 
 Here is where they disagree. Suppose a member proposes an 8 percent position. Our rule checker,
 using the last three years of prices, passes it. Using the valuation, it fails the loss limit. In
@@ -81,14 +84,14 @@ the bear case that position loses 8 million dollars. That is almost three years 
 [scroll to replay] And in December 2024, the old process did buy Joby, 5 percent, on its trailing
 average. With the gate, it would have stopped. That is one observation. I do not claim more.
 
-**4:20 - Can the system be trusted** [page 5, cross-component tests; then page 6]
+**4:20 - Can the system be trusted** [SHARE SCREEN - Aid 3.5: page 5, cross-component tests]
 
 81 automated tests pass. The old models still reproduce their old answers. Twelve
 cross-component tests behave as designed. For example, a stale Treasury rate stops the run.
 
 I tested 44 combinations of probability and horizon. The action is defer in every one.
 
-[page 6]
+[SHARE SCREEN - Aid 3.6: click page 6]
 A Purdue GenAI Studio model read 14 passages from the filings. Three replies from smaller
 models failed my checks and were discarded. The fourth passed. Even then, the checks rejected
 four of its fifteen items. It called "substantially completed" certification stages complete.
@@ -101,13 +104,13 @@ cents to below zero, and the funding need rose by 2.5 billion dollars. One year 
 my base case.
 
 
-**5:15 - What the system cannot establish** [page 1, bottom, or page 7]
+**5:15 - What the system cannot establish** [SHARE SCREEN - back to Aid 3.1: page 1, bottom]
 
 It cannot tell you when the FAA will certify the aircraft. It cannot tell you what a paid seat
 will earn; those drivers are my judgment. It does not prove the market is wrong. The scenario
 probabilities are mine. And its risk numbers assume normal markets, which understated 2022.
 
-**5:50 - Triggers** [page 1, reversal triggers]
+**5:50 - Triggers** [SHARE SCREEN - Aid 3.1: page 1, reversal triggers]
 
 The recommendation changes if these happen. A type certificate, stated in a filing and approved
 through the evidence check. A price at or below 75 percent of base value. If all four tests pass,
@@ -119,7 +122,7 @@ of 2027, defer becomes exclude.
 
 And the system itself: if any test fails or an old model stops reproducing, stop using it.
 
-**6:30 - The ask** [face on camera]
+**6:30 - The ask** [STOP SHARING - face on camera]
 
 I ask the committee for three things.
 

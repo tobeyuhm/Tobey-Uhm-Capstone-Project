@@ -4,6 +4,9 @@ Limit 6:00. Target 5:20 (about 740 spoken words). Face on camera throughout; scr
 Lines in [brackets] are directions. The AI-run and locked-test sections were filled from the
 records on December 10, 2026. Say only what is true for you. Change any sentence that is not.
 
+Screen-share cues are in capitals: [SHARE SCREEN - Aid N.N] means switch to that browser tab; [STOP SHARING] means back to face only. The aids are listed in order, with addresses, in `docs/visual-aids.md`.
+
+
 | Time | Section |
 |---|---|
 | 0:00 | Two statements |
@@ -16,7 +19,7 @@ records on December 10, 2026. Say only what is true for you. Change any sentence
 
 ---
 
-**0:00 - Statements** [face on camera]
+**0:00 - Statements** [NO SCREEN SHARE - face on camera]
 
 I'm Tobey Uhm. This is Video 1 of my FIN 43900 capstone.
 
@@ -28,7 +31,7 @@ and the decision are mine.
 
 This is a course project on a fictional client. It is education, not investment advice.
 
-**0:25 - What I started with** [share screen: the two older GitHub repositories]
+**0:25 - What I started with** [SHARE SCREEN - Aid 1.1: Project 1 repository, then Aid 1.2: Project 2 repository]
 
 I started with two finished projects. Project 1 valued Joby Aviation with a discounted cash flow
 model. Project 2 built a portfolio process for a fictional hundred-million-dollar foundation
@@ -37,7 +40,7 @@ reserve. Joby was one of its six assets.
 They never shared a number. The portfolio model estimated Joby's return from 36 months of prices.
 The valuation model had a completely different view. The capstone was to join them.
 
-**1:05 - How I worked with Claude** [share screen: README, "What was reused" table]
+**1:05 - How I worked with Claude** [SHARE SCREEN - Aid 1.3: README, "What was reused" table]
 
 My first instruction was to read my old repositories before writing anything, and not to trust my
 memory of them. That mattered. I remembered Project 2 as four assets with a March decision date.
@@ -49,7 +52,7 @@ returns 85 percent T-bills and 15 percent global stocks on its original data.
 
 [point to table] The new code is the bridge between them. It is in the `src` folder.
 
-**2:00 - Three things I checked or changed** [share screen: docs/validation-and-ai-use.md, section 6.1]
+**2:00 - Three things I checked or changed** [SHARE SCREEN - Aid 1.4: docs/validation-and-ai-use.md, section 6.1]
 
 One. The plan assumed the optimizer would buy Joby on its trailing average, and the new gate
 would stop it. We ran it. The optimizer held zero Joby either way, because it minimises
@@ -64,7 +67,7 @@ Three. The model's fourth-quarter cash use came out at 228 million dollars. Mana
 implies 192 to 222. That is inside my tolerance but on the high side, so I disclose it. A higher
 burn makes my runway estimate conservative.
 
-**3:25 - The AI inside the system** [share screen: app page 6]
+**3:25 - The AI inside the system** [SHARE SCREEN - Aid 1.5: app page 6]
 
 The AI component is in `src/ai_evidence.py`, function `classify_disclosures`. It sends 14
 passages from Joby's 10-Q and results release to Purdue GenAI Studio. The model labels each one:
@@ -88,7 +91,7 @@ I read both passages in the filing myself and I agree with both rejections. Subs
 completion does not establish that the stages are formally complete. And Joby would have to sell
 new shares to get that 620 million, which dilutes shareholders. It stays out of liquidity.
 
-**4:20 - The locked prediction** [share screen: docs/locked-changed-input.md and the GitHub commit]
+**4:20 - The locked prediction** [SHARE SCREEN - Aid 1.6: docs/locked-changed-input.md Part A, then Aid 1.7: the GitHub commit]
 
 Before running one changed input, I wrote my prediction myself with AI closed and committed it
 to GitHub. The script will not run until that commit is on GitHub.
@@ -98,7 +101,7 @@ size. I predicted the base value would fall to about 9 cents. It fell to minus 3
 predicted 700 million dollars more equity. It was 2.5 billion. I treated a one-year delay as a
 one-year setback. The extra year of spending compounds, and a 12-cent value has no cushion.
 
-**4:55 - What I would do differently** [face on camera]
+**4:55 - What I would do differently** [STOP SHARING - face on camera]
 
 I would connect the models earlier. Each one looked finished alone. The useful finding came from
 making one read the other's output.

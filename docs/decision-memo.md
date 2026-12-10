@@ -12,17 +12,18 @@ is used only after my guards and my review. The analysis and the decision are mi
 **To:** Meridian Foundation Reserve investment committee (fictional)
 **From:** Tobey Uhm, lead analyst
 **Decision as of:** November 30, 2026 (information cutoff the same day)
-**Status:** DRAFT. Items marked PENDING close when the AI run and my review of it are done.
+**Status:** system-use recommendation confirmed December 10, 2026, after the AI evidence run and the locked test.
 
 ## 1. Recommendation
 
 1. **Investment action: DEFER investment pending milestones. Hold 0% of the reserve in JOBY.**
-2. **System use: REVISE today.** The engines, tests and cross-component tests pass. Two
-   evidence items are open: a recorded Purdue GenAI Studio run and my review of its flagged
-   items. When both are complete and nothing fails, my
-   recommendation becomes **APPROVE, for one use only: screening and capping a single-company
-   position such as JOBY.** It is not approved for setting the core allocation. Project 2
-   rejected the optimizer for that use, and nothing here changes that.
+2. **System use: APPROVE, for one use only: screening and capping a single-company position
+   such as JOBY.** All seven of my criteria are met: the reused engines reproduce Projects 1 and
+   2; 81 tests pass; 12 cross-component tests behave as specified; the action is unchanged
+   across 44 probability and horizon cells; a real Purdue GenAI Studio run passed the guards; no
+   item is awaiting my review; and the locked prediction test is complete. The system is not
+   approved for setting the core allocation. Project 2 rejected the optimizer for that use, and
+   nothing here changes that.
 
 ## 2. What I am asking the committee to do
 
@@ -100,8 +101,13 @@ BIL 85% / ACWI 15% on their original data. 12 of 12 cross-component tests behave
 including a stale Treasury curve, a price mismatch, probabilities that sum to 140%, a fabricated
 AI quote and a liquidity shortfall. Details: `docs/validation-and-ai-use.md`.
 
-- **AI evidence run:** PENDING. Until a real reply is recorded the evidence state is UNVERIFIED and
-  every gate is closed. The decision above does not depend on the AI opening a gate.
+- **AI evidence run:** four real replies were recorded on December 10, 2026 by the manual
+  protocol. Three failed the guards (two from `gemma4:26b-a4b`, one from `codellama:latest`).
+  The fourth, from `gpt-oss:120b`, passed: 11 items accepted, 4 rejected. The guards stopped it
+  from labelling "substantially completed" certification stages as a completed milestone and
+  from counting $620 million of share-sale capacity as cash. Evidence state: PRE_CERT, meaning
+  no certificate and no paid service are evidenced. The decision does not depend on the AI
+  opening a gate.
 - **Locked Changed-Input Record (LCI-01, base case delayed one year):** run on December 10, 2026,
   after my prediction was committed (`4adaead`). I predicted every direction correctly and the
   decision effect (none). I underestimated the sizes: the base value fell from $0.12 to -$3.15,

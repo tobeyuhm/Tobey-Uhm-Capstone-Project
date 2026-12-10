@@ -37,7 +37,7 @@ HUMAN_REVIEW = EVIDENCE / "human_review.json"
 API_URL = "https://genai.rcac.purdue.edu/api/chat/completions"
 MODELS_URL = "https://genai.rcac.purdue.edu/api/models"
 DEFAULT_MODEL = "gpt-oss:120b"          # the model id used in the RCAC guide's example
-PROMPT_VERSION = "2026-12-10.v1"
+PROMPT_VERSION = "2026-12-10.v2"   # v2 adds one sentence after real run 2026-12-10T20-03-11Z_manual: topic names are not classifications
 
 SYSTEM_PROMPT = """You are an evidence clerk for an investment committee. You classify sentences from a company's own disclosures. You do not give opinions, forecasts, probabilities, valuations, price targets or portfolio weights.
 
@@ -62,6 +62,8 @@ Definitions you must apply:
 - PAID_EVTOL_SERVICE: fare-paying passengers carried on Joby's own electric aircraft. Helicopter or fixed-wing flights booked through Blade are LEGACY_BLADE_REVENUE. Test, pilot-program and demonstration flights are DEMONSTRATION_ACTIVITY.
 - AVAILABLE_LIQUIDITY: cash, cash equivalents or marketable securities the company holds today. Money an investor has committed subject to conditions, or shares the company may sell in future, is CONDITIONAL_FINANCING.
 - MANAGEMENT_GUIDANCE: management's own outlook for revenue or cash use.
+
+"classification" and "gate_topic" are different lists. A gate_topic name such as faa_certification_progress is never a valid "classification"; every claim needs one value from each list.
 
 Write one claim for every passage. Where a passage makes two different kinds of statement, write two claims."""
 

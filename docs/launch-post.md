@@ -91,7 +91,10 @@ The model is not allowed to give a probability, a valuation or a recommendation.
 changes in the model until I approve the item myself.
 
 If the AI call fails, or the output is malformed, the system assumes nothing has been certified.
-It fails closed.
+It fails closed. That happened. The first three replies I got, from two smaller models, were
+rejected outright. The fourth, from a larger model, passed, and the checks still caught it
+calling "substantially completed" a completed milestone and counting $620 million of unsold
+shares as cash.
 
 ## The recommendation
 
@@ -99,9 +102,8 @@ Two parts, because the course asks for two:
 
 - **The investment:** defer. Hold 0% Joby until the milestones are met. That answer held across
   all 44 combinations of probability and time horizon I tested.
-- **The system:** revise, for now. The tests pass, but the record of the live AI run and my
-  locked prediction test must be complete first. After that I would approve it for one job,
-  screening a single-company position, and not for setting the whole allocation.
+- **The system:** approve it for one job, screening a single-company position, and not for
+  setting the whole allocation.
 
 ## What I would tell another student
 

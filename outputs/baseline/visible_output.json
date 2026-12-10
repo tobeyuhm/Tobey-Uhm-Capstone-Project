@@ -816,18 +816,24 @@
    "equity_risk_premium": 0.05
   },
   "evidence_gate": {
-   "evidence_state": "UNVERIFIED",
+   "evidence_state": "PRE_CERT",
    "type_certificate_issued": false,
    "paid_evtol_service": false,
-   "conditional_financing_usd_m": {},
+   "conditional_financing_usd_m": {
+    "E07": 250.0
+   },
    "basis": [
-    "No valid AI evidence run: every gate stays closed and the state is UNVERIFIED."
+    "Item 1 (E02): PROJECTED_MILESTONE - does not open a gate.",
+    "Item 3 (E04): DEMONSTRATION_ACTIVITY - does not open a gate.",
+    "Item 4 (E05): LEGACY_BLADE_REVENUE - does not open a gate.",
+    "Item 6 (E07): $250.0M is conditional - kept out of liquidity.",
+    "Item 8 (E09): cash on hand - confirms the reported balance; the model's cash still comes from the filing's balance sheet."
    ],
    "pending_human_review": [],
-   "source": "none",
-   "run_id": null,
-   "run_mode": null,
-   "run_model": null
+   "source": "validated evidence run",
+   "run_id": "2026-12-10T20-11-52Z_manual",
+   "run_mode": "manual",
+   "run_model": "gpt-oss:120b"
   },
   "eligibility": {
    "tests": [
@@ -835,7 +841,7 @@
      "id": "E1",
      "test": "FAA type certificate issued (validated, human-approved evidence)",
      "passed": false,
-     "evidence": "evidence state UNVERIFIED"
+     "evidence": "evidence state PRE_CERT"
     },
     {
      "id": "E2",
@@ -2321,7 +2327,7 @@
    "joby_weight": 0.0,
    "joby_usd_m": 0.0,
    "why": [
-    "Eligibility test E1 fails: FAA type certificate issued (validated, human-approved evidence) (evidence state UNVERIFIED).",
+    "Eligibility test E1 fails: FAA type certificate issued (validated, human-approved evidence) (evidence state PRE_CERT).",
     "Eligibility test E2 fails: Price at or below 75% of base value (price $4.02 vs threshold $0.09 (base value $0.12)).",
     "Eligibility test E4 fails: Forward expected return at least the mandate objective (-35.6% a year vs 6.5%)."
    ],
@@ -2369,8 +2375,8 @@
   }
  },
  "system_use": {
-  "decision": "REVISE",
-  "why": "The engines and the action hold, but required evidence is incomplete: U5, U6.",
+  "decision": "APPROVE",
+  "why": "Every criterion is met. Approval covers the bounded use only.",
   "criteria": [
    {
     "id": "U1",
@@ -2383,7 +2389,7 @@
     "id": "U2",
     "criterion": "All unit and integration tests pass",
     "met": true,
-    "evidence": "81 tests run, 0 failed or errored (2026-12-10T19:46:06+00:00); outputs/validation/test_output.txt",
+    "evidence": "81 tests run, 0 failed or errored (2026-12-10T20:14:17+00:00); outputs/validation/test_output.txt",
     "fatal": true
    },
    {
@@ -2403,14 +2409,14 @@
    {
     "id": "U5",
     "criterion": "A real AI evidence run is recorded and passes the guards",
-    "met": false,
-    "evidence": "no run recorded: evidence state UNVERIFIED, gates closed"
+    "met": true,
+    "evidence": "run 2026-12-10T20-11-52Z_manual (manual, gpt-oss:120b)"
    },
    {
     "id": "U6",
     "criterion": "Human review of flagged AI items is complete",
-    "met": false,
-    "evidence": "no run to review"
+    "met": true,
+    "evidence": "0 item(s) awaiting review"
    },
    {
     "id": "U7",
@@ -2424,17 +2430,17 @@
  "recommendation_of_record": {
   "_note": "The analyst's recorded two-part recommendation. The engine (src/decision_engine.py) proposes; this file is the decision of record that the app and the memo display. tests/test_decision_engine.py fails if the two disagree and 'difference_reason' is empty.",
   "analyst": "Tobey Uhm",
-  "status": "DRAFT - prepared with Claude on 2026-12-10 from the system's output; Tobey to confirm or change before submission",
+  "status": "Investment action drafted with Claude from the system's output. System use APPROVE confirmed by Tobey Uhm on 2026-12-10, after AI evidence run 2026-12-10T20-11-52Z_manual (gpt-oss:120b) passed the guards and the Locked Changed-Input Record was completed",
   "decision_date": "2026-11-30",
   "investment_action": "DEFER INVESTMENT PENDING MILESTONES",
   "joby_weight": 0.0,
-  "system_use": "REVISE",
+  "system_use": "APPROVE",
   "system_use_target_when_evidence_complete": "APPROVE",
   "difference_reason": "",
   "committee_ask": [
    "Vote to hold 0% of the reserve in JOBY and keep it on the watch list (DEFER pending milestones).",
    "Adopt the corporate gate as a standing rule: no single-company position is funded on a trailing-mean return alone; it needs a passed eligibility test from this system.",
-   "System use: see the Executive page for the current status. Approve the system only for screening and capping a JOBY position, and only once criteria U5-U7 (real AI run, human review, locked record) are complete; until then, REVISE."
+   "Approve the system for one use only: screening and capping a single-company position such as JOBY. It is not approved for setting the core allocation. Re-run it, including a fresh AI evidence run, at each Joby 10-Q, 10-K or milestone 8-K."
   ],
   "cannot_establish": [
    "When, or whether, the FAA will issue the type certificate. The system reads what Joby has disclosed; it does not forecast the FAA.",

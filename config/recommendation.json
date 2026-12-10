@@ -1,17 +1,17 @@
 {
   "_note": "The analyst's recorded two-part recommendation. The engine (src/decision_engine.py) proposes; this file is the decision of record that the app and the memo display. tests/test_decision_engine.py fails if the two disagree and 'difference_reason' is empty.",
   "analyst": "Tobey Uhm",
-  "status": "DRAFT - prepared with Claude on 2026-12-10 from the system's output; Tobey to confirm or change before submission",
+  "status": "Investment action drafted with Claude from the system's output. System use APPROVE confirmed by Tobey Uhm on 2026-12-10, after AI evidence run 2026-12-10T20-11-52Z_manual (gpt-oss:120b) passed the guards and the Locked Changed-Input Record was completed",
   "decision_date": "2026-11-30",
   "investment_action": "DEFER INVESTMENT PENDING MILESTONES",
   "joby_weight": 0.0,
-  "system_use": "REVISE",
+  "system_use": "APPROVE",
   "system_use_target_when_evidence_complete": "APPROVE",
   "difference_reason": "",
   "committee_ask": [
     "Vote to hold 0% of the reserve in JOBY and keep it on the watch list (DEFER pending milestones).",
     "Adopt the corporate gate as a standing rule: no single-company position is funded on a trailing-mean return alone; it needs a passed eligibility test from this system.",
-    "System use: see the Executive page for the current status. Approve the system only for screening and capping a JOBY position, and only once criteria U5-U7 (real AI run, human review, locked record) are complete; until then, REVISE."
+    "Approve the system for one use only: screening and capping a single-company position such as JOBY. It is not approved for setting the core allocation. Re-run it, including a fresh AI evidence run, at each Joby 10-Q, 10-K or milestone 8-K."
   ],
   "cannot_establish": [
     "When, or whether, the FAA will issue the type certificate. The system reads what Joby has disclosed; it does not forecast the FAA.",

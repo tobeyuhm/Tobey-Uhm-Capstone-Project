@@ -22,7 +22,7 @@ to make that kind of decision?
 | Part | Recommendation | Status |
 |---|---|---|
 | 1. Investment action | **DEFER investment pending milestones - 0% JOBY** | Computed; robust across every tested probability and horizon |
-| 2. System use | **REVISE** (target: APPROVE for screening and capping a JOBY position) | Three evidence items are still open: the real AI run, my review of it, and the Locked Changed-Input Record. See `PROJECT_STATUS.md` |
+| 2. System use | **APPROVE, for one use only: screening and capping a single-company position such as JOBY** | All seven system-use criteria are met. Not approved for setting the core allocation |
 
 Why: at $4.02 the price is above my bull-case value ($3.37). My base case is worth $0.12 a share.
 The forward expected return from the corporate model is -35.6% a year. Project 2 on its own would

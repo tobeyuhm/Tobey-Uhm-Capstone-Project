@@ -77,17 +77,27 @@ I do not trust the label. Ten guards check it. The quote must appear word for wo
 A sentence that says "targeting" cannot be labelled completed. Blade helicopter passengers cannot
 be labelled eVTOL service.
 
-[PENDING - real run. Replace this paragraph with what happened: which model, how many items were
-accepted, flagged and rejected, and the one item you challenged or corrected, with the passage
-id. Show it on screen.]
+I ran it four times through the GenAI Studio chat window. The first three replies failed. Two
+came from a smaller model that put a topic name where a classification belongs. One came from a
+code model that did not return JSON at all. The system stayed closed each time.
+
+The fourth reply, from gpt-oss 120b, passed. Eleven items accepted, four rejected. [show item 0
+and item 7 on page 6] It labelled the certification stages a completed milestone. The filing
+says "completed or substantially completed." Rejected. And it called 620 million dollars of
+at-the-market capacity available liquidity. That is shares Joby could sell, not cash it holds.
+Rejected.
+
+[Add one sentence on what you checked in the 10-Q yourself.]
 
 **4:20 - The locked prediction** [share screen: docs/locked-changed-input.md and the GitHub commit]
 
 Before running one changed input, I wrote my prediction myself with AI closed and committed it
 to GitHub. The script will not run until that commit is on GitHub.
 
-[PENDING - after the run: the input was a one-year delay to base-case certification. Say what you
-predicted, what happened, and one thing you got wrong or were least sure about.]
+I predicted every direction correctly, and that the decision would not change. I was wrong on
+size. I predicted the base value would fall to about 9 cents. It fell to minus 3 dollars 15. I
+predicted 700 million dollars more equity. It was 2.5 billion. I treated a one-year delay as a
+one-year setback. The extra year of spending compounds, and a 12-cent value has no cushion.
 
 **4:55 - What I would do differently** [face on camera]
 

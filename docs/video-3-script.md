@@ -2,8 +2,8 @@
 
 Limit 8:00. Target 7:00 (about 950 spoken words). **Opens with the app running live.** Start
 `python app.py` before recording and have page 1 on screen at 0:00. Face on camera in a corner.
-PENDING lines must be replaced with what actually happened before recording. If the system-use
-recommendation has moved from REVISE to APPROVE by then, use the alternative lines marked [ALT].
+The AI-run and locked-test paragraphs were filled from the records on December 10, 2026. Read
+them against the app before recording and put them in your own words.
 
 | Time | Section |
 |---|---|
@@ -34,11 +34,8 @@ mine. Meridian is a fictional client. This is education, not investment advice.
 The question is whether the reserve should hold Joby Aviation stock.
 
 My recommendation has two parts. One: defer. Hold zero percent Joby until specific milestones are
-met. Two, on the system itself: revise. The tests pass, but three pieces of evidence are still
-open, and I will name them.
-
-[ALT if complete: Two, on the system itself: approve it, for one use only. Screening and capping a
-single-company position.]
+met. Two, on the system itself: approve it, for one use only. Screening and capping a
+single-company position. Not for setting the whole allocation.
 
 **1:00 - The corporate view** [click page 2]
 
@@ -92,14 +89,17 @@ cross-component tests behave as designed. For example, a stale Treasury rate sto
 I tested 44 combinations of probability and horizon. The action is defer in every one.
 
 [page 6]
-[PENDING - real run. Say: which model ran, how many items the guards accepted, flagged and
-rejected, the one item you challenged and what you decided, and the evidence state that resulted.]
+A Purdue GenAI Studio model read 14 passages from the filings. Three replies from smaller
+models failed my checks and were discarded. The fourth passed. Even then, the checks rejected
+four of its fifteen items. It called "substantially completed" certification stages complete.
+It counted 620 million dollars of shares Joby has not sold as cash. Neither reached the model.
+The evidence says: no certificate, no paid service.
 
-[PENDING - locked test. Say: I predicted the effect of a one-year delay before running it. Then
-what you predicted, what happened, and whether the action changed.]
+Before running a one-year certification delay, I committed my prediction. I had the direction
+right and the decision right: still defer. I had the size wrong. The base value went from 12
+cents to below zero, and the funding need rose by 2.5 billion dollars. One year of delay erases
+my base case.
 
-[If either is still open when you record, say so plainly: "These two items are not complete. That
-is why my system recommendation is revise."]
 
 **5:15 - What the system cannot establish** [page 1, bottom, or page 7]
 
@@ -128,7 +128,7 @@ Vote to hold zero percent Joby and keep it on the watch list.
 Adopt one rule: no single-company position is funded on a trailing average alone. It needs a
 passed eligibility test.
 
-And on the system: [PENDING - state the final system-use recommendation of record and its one
-condition.]
+And on the system: approve it for screening and capping a single-company position, on one
+condition: it is re-run, with a fresh evidence check, at every Joby filing.
 
 Thank you. I'm glad to take questions.

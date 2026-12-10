@@ -122,8 +122,17 @@ the reply is rejected. G10: the run must cover certification, service and liquid
 probability sets I wrote in advance, and it decides whether test E1 can pass. With no valid run,
 the state is unverified and every gate is closed.
 
-[show app page 6]
-[PENDING - real run: show the run record, the counts, and the item you challenged or corrected.]
+[show data/evidence/runs/ and page 6]
+
+Four real replies are in the run log, all through the manual protocol. Runs one and two, from
+gemma4, failed guard G2: a topic name in the classification field. Run three, from codellama,
+failed G1: no JSON. Each time the evidence state stayed unverified.
+
+Run four, from gpt-oss 120b, passed coverage. Eleven accepted, four rejected. G7 rejected
+"substantially completed" labelled as a completed milestone. G7 also rejected 620 million of
+share-sale capacity labelled as available liquidity. G5 rejected two quotes the model had
+shortened with an ellipsis. The evidence state is now PRE_CERT. That uses the same probability
+set as before, so no number moved. The run confirmed the closed gate; it did not open one.
 
 **6:50 - Tests, run live** [terminal]
 
@@ -143,8 +152,11 @@ cash shortfall changes the action to exclude.
 One input is locked: a one-year delay to base-case certification. `locked_test.py` refuses to run
 until my prediction is committed and pushed. It records the commit id.
 
-[PENDING - after the run: show the before and after table. Say what you predicted, what happened,
-and where the two differ.]
+[show outputs/validation/locked_changed_input_result.md]
+
+Prediction commit 4adaead. The run was 31 seconds later. Base value went from 12 cents to minus
+3.15. New equity from 5.1 to 7.6 billion. Forward return from minus 35.6 to minus 37.2 percent.
+Weights, cap and action did not change. I had every direction right and the sizes too small.
 
 **8:25 - Reproduce it; limits** [show README]
 

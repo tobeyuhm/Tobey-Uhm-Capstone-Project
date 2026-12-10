@@ -1,76 +1,31 @@
 Corrected transcript - Video 3 - Committee presentation
 Tobey Uhm - FIN 43900 Fall 2026 Capstone
-Source: prepared from docs/video-3-script.md. Tobey stated on December 10, 2026 that he read the script verbatim; this text has not been compared with the YouTube captions.
-Section labels in [brackets] are not spoken.
+Video: https://youtu.be/vo5u5HoLyC8 (5:55)
+Source: YouTube automatic captions read on December 10, 2026, corrected for names, tickers, file names and numbers against the script. Wording, filler words and ad-libbed lines are kept as spoken. Times in [brackets] are caption times and are not spoken. One word the captions did not carry is marked [zero].
 
-[Statements]
+[0:00 Statements]
+Good afternoon. My name is Tobey Uhm. I am the lead analyst for this project, and this is the system running live. I used Claude, from Anthropic, uh, in the Claude Code desktop app, model Claude Fable 5.2, on 12/10, December 2026, to recover my Project 1 and my Project 2 work, write the integration code and the tests, and draft my documents and video scripts. So inside the system, a Purdue GenAI Studio model classifies sentences from Joby's filings. Its output is only used after my guards and my review. The analysis and the decision are mine, and this is education, not investment advice.
 
-Good morning. I'm Tobey Uhm, lead analyst. This is the system running live.
+[0:37 The recommendation]
+So the question is whether the reserve should hold Joby Aviation stock. My recommendation is two parts. The first one being: defer investment. Hold 0% Joby until specific milestones are met. Uh, two, on the system itself: approve it for one use only, screening and capping a single-company position, not for setting a whole allocation.
 
-I used Claude, from Anthropic, in the Claude Code desktop app, model Claude Fable 5.2, in December 2026, to recover my earlier projects, write the integration code and tests, and draft my documents and scripts. Inside the system, a Purdue GenAI Studio model classifies sentences from Joby's filings. Its output is used only after my guards and my review. The analysis and the decision are mine. Meridian is a fictional client. This is education, not investment advice.
+[0:58 The corporate view]
+Joby reported 55 million dollars of revenue last quarter. 53 million came from Blade, the helicopter business it bought. Revenue from passengers on Joby's own aircraft was actually zero. So the cash is about 2.2 billion. After the Resonant acquisition, and without counting financing that is still conditional, that is about 16 months at the burn I model for 2027. It passes our 12-month test. It is not a long runway. And so if you see here at dilution, in my base case Joby needs about 5 billion dollars of new equity before it funds itself. So today's shareholders would own about 42% of the company afterwards.
 
-[The recommendation]
+[1:37 The valuation and a changed input]
+Uh, there's three scenarios. And so if the certification slips two years, the equity is worth nothing. My base case is about 12 cents a share. My bull case is 3.37. Uh, the stock closed at 4.02. That is above my bull case. Uh, weighted by probability, the expected return is minus 35.6% a year. And if you see, I'll type 10, 20, 70 in the probability boxes and run it. As you can see, after inputting those values the scenario values change significantly. So the return improves. The action does not change, because the price is still far above 75% of base value and no certificate is evidenced. Uh, this is just the rest of the data.
 
-The question is whether the reserve should hold Joby Aviation stock.
+[2:20 The portfolio and where the models disagree]
+And so if you go on to the portfolio, where the models disagree, there are four portfolios under the mandate. All four hold [zero] Joby: 80% T-bills, 20% global stocks, and 6.76 expected return. I want to be very direct about this. The optimizer was never going to buy Joby. It minimizes volatility. So the two models agree, but for different reasons. Here's where they disagree. So suppose a member proposes an 8% position. Our rule checker, using the last three years of prices, passes it. Uh, using the valuation, it fails the loss limit. In the bear case, that position loses 8 million dollars. So that is almost three years of payout, like, right there. And in December 2024, the old process did buy Joby, 5%, on its trailing average. Uh, with the gate, it would have stopped. That is one observation. I do not claim more.
 
-My recommendation has two parts. One: defer. Hold zero percent Joby until specific milestones are met. Two, on the system itself: approve it, for one use only. Screening and capping a single-company position. Not for setting the whole allocation.
+[3:18 Can the system be trusted]
+And so, can the system be trusted? We went through 81 automated tests that all pass. The old models still reproduce their old answers. 12 cross-component tests behave as designed. For example, a stale Treasury rate stops the run. I tested 44 combinations of probability and horizon. The action is defer in every one. Um, if you go to the last visual aid, a Purdue GenAI Studio model, uh, reads 14 passages from the filings. And so three replies from smaller models failed my checks and were discarded. The fourth passed. Even then, the checks rejected four of its 15 items. It called "substantially completed" certification stages complete. It counted 620 million dollars of shares Joby has not sold as cash. Neither reached the model. The evidence says no certificate, no paid service. And so before running a one-year certification delay, I committed my prediction. I had the direction right and the decision right: still defer. I had the size wrong. The base value went from 12 cents to below zero, and the funding need rose by 2.5 billion dollars. So one year of delay erases my base case.
 
-[The corporate view]
+[4:31 What the system cannot establish]
+And so the recommendation - okay, so what the system cannot establish. So it cannot tell you when the FAA will certify the aircraft. It cannot tell you what a paid service will earn. Those drivers are my judgment. It does not prove the market is wrong. The scenario probabilities are mine. Uh, and its risk numbers assume normal markets, which understated 2022.
 
-Joby reported 55 million dollars of revenue last quarter. 53 million came from Blade, the helicopter business it bought. Revenue from passengers on Joby's own aircraft was zero.
+[4:54 Triggers that reverse the recommendation]
+The recommendation changes if these happen. A type certificate stated in the filing and approved through the evidence check. A price at or below 75% of base value. If all four tests pass, defer becomes a limited position of at most 3%, uh, sized so that the bear case costs no more than one year of payouts. In the other direction, if runway falls under 12 months or there is no certificate by the end of 2027, defer becomes exclude. On the system itself: if any test fails, or an old model stops reproducing, stop using it.
 
-Cash is 2.2 billion. After the Resonant acquisition, and without counting financing that is still conditional, that is about 16 months at the burn I model for 2027. It passes our 12-month test. It is not a long runway.
-
-In my base case Joby needs about 5 billion dollars of new equity before it funds itself. Today's shareholders would own about 42 percent of the company afterwards.
-
-[The valuation, and a changed input]
-
-Three scenarios. If certification slips two years, the equity is worth nothing. My base case is 12 cents a share. My bull case is 3.37. The stock closed at 4.02. That is above my bull case.
-
-Weighted by probability, the expected return is minus 35.6 percent a year.
-
-Here I give the bull case 70 percent instead of 20. The return improves. The action does not change, because the price is still far above 75 percent of base value and no certificate is evidenced.
-
-[The portfolio, and where the models disagree]
-
-Four portfolios under the mandate. All four hold zero Joby: 80 percent T-bills, 20 percent global stocks, 6.76 percent expected return.
-
-I want to be direct about this. The optimizer was never going to buy Joby. It minimises volatility. So the two models agree, but for different reasons.
-
-Here is where they disagree. Suppose a member proposes an 8 percent position. Our rule checker, using the last three years of prices, passes it. Using the valuation, it fails the loss limit. In the bear case that position loses 8 million dollars. That is almost three years of payouts.
-
-And in December 2024, the old process did buy Joby, 5 percent, on its trailing average. With the gate, it would have stopped. That is one observation. I do not claim more.
-
-[Can the system be trusted]
-
-81 automated tests pass. The old models still reproduce their old answers. Twelve cross-component tests behave as designed. For example, a stale Treasury rate stops the run.
-
-I tested 44 combinations of probability and horizon. The action is defer in every one.
-
-A Purdue GenAI Studio model read 14 passages from the filings. Three replies from smaller models failed my checks and were discarded. The fourth passed. Even then, the checks rejected four of its fifteen items. It called "substantially completed" certification stages complete. It counted 620 million dollars of shares Joby has not sold as cash. Neither reached the model. The evidence says: no certificate, no paid service.
-
-Before running a one-year certification delay, I committed my prediction. I had the direction right and the decision right: still defer. I had the size wrong. The base value went from 12 cents to below zero, and the funding need rose by 2.5 billion dollars. One year of delay erases my base case.
-
-[What the system cannot establish]
-
-It cannot tell you when the FAA will certify the aircraft. It cannot tell you what a paid seat will earn; those drivers are my judgment. It does not prove the market is wrong. The scenario probabilities are mine. And its risk numbers assume normal markets, which understated 2022.
-
-[Triggers]
-
-The recommendation changes if these happen. A type certificate, stated in a filing and approved through the evidence check. A price at or below 75 percent of base value. If all four tests pass, defer becomes a limited position of at most 3 percent, sized so that the bear case costs no more than one year of payouts.
-
-In the other direction: if runway falls under 12 months, or there is no certificate by the end of 2027, defer becomes exclude.
-
-And the system itself: if any test fails or an old model stops reproducing, stop using it.
-
-[The ask]
-
-I ask the committee for three things.
-
-Vote to hold zero percent Joby and keep it on the watch list.
-
-Adopt one rule: no single-company position is funded on a trailing average alone. It needs a passed eligibility test.
-
-And on the system: approve it for screening and capping a single-company position, on one condition: it is re-run, with a fresh evidence check, at every Joby filing.
-
-Thank you. I'm glad to take questions.
+[5:26 The ask]
+And so the ask, finally. Uh, I ask the committee for three things. Vote to hold 0% Joby, uh, and keep it on the watch list. Adopt one rule: no single-company position is funded on a trailing average alone. It needs a passed eligibility test. And on the system: approve it for screening and capping a single-company position, on one condition: it is re-run, with a fresh evidence check, at every Joby filing. Thank you. I'm glad to take questions.

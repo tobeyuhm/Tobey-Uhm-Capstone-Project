@@ -33,10 +33,10 @@ have used JOBY's trailing 36-month mean of +12.3% a year.
 You need Python 3.10 or newer. Nothing to install: the system uses only the standard library.
 
 ```powershell
-git clone https://github.com/tobeyuhm/Tobey-Uhm-Capstone.git
+git clone https://github.com/tobeyuhm/Tobey-Uhm-Capstone-Project.git
 ```
 ```powershell
-cd Tobey-Uhm-Capstone
+cd Tobey-Uhm-Capstone-Project
 ```
 ```powershell
 python app.py

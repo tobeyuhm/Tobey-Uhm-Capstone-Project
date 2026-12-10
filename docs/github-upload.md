@@ -40,14 +40,14 @@ git commit -m "Capstone: integrated JOBY / Meridian system (tests pass; AI run a
 With the GitHub CLI:
 
 ```powershell
-gh repo create tobeyuhm/Tobey-Uhm-Capstone --public --source . --remote origin --push
+gh repo create tobeyuhm/Tobey-Uhm-Capstone-Project --public --source . --remote origin --push
 ```
 
-Without the CLI: on github.com choose New repository, name it `Tobey-Uhm-Capstone`, leave it
+Without the CLI: on github.com choose New repository, name it `Tobey-Uhm-Capstone-Project`, leave it
 empty (no README), then:
 
 ```powershell
-git remote add origin https://github.com/tobeyuhm/Tobey-Uhm-Capstone.git
+git remote add origin https://github.com/tobeyuhm/Tobey-Uhm-Capstone-Project.git
 ```
 ```powershell
 git push -u origin main

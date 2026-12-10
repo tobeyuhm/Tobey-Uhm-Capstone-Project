@@ -153,6 +153,12 @@ the issuer cap stays 0%, and the four portfolios do not change. This matches the
 - A7. The runway uses modelled FY2027 burn. With no paid service in 2027 the model's 2027 cash
   use is marginally lower, so the runway is 0.04 months longer.
 
-**Where my prediction and the result differ, and why (failure diagnosis, in my own words):** TOBEY:
+**Where my prediction and the result differ, and why (failure diagnosis, in my own words):**
 
-**What I changed in the system or the recommendation because of this test:** TOBEY:
+I correctly anticipated the direction of nearly every output, but significantly underestimated the magnitude of the financial impact. My biggest mistake was assuming that a one-year certification delay would translate into a relatively proportional one-year setback in financial performance. I underestimated how an additional year of development expenses, capital expenditures, and delayed revenue generation would compound over time. I predicted an additional $700 million in equity financing, while the actual increase was approximately $2.48 billion. Similarly, I expected positive free cash flow to move back one year, but it moved back three years to 2038. I also underestimated how little downside protection existed in the original base-case valuation. The decline from $0.1151 to negative $3.1469 per share eliminated the base case's contribution to the probability-weighted valuation, resulting in a substantially larger decline in expected return than anticipated.
+
+**What I changed in the system or the recommendation because of this test:**
+
+The results support maintaining the DEFER recommendation and 0% JOBY allocation. The existing eligibility requirements successfully prevented deteriorating corporate fundamentals from introducing additional portfolio risk. However, the results strengthened the case for placing greater emphasis on certification timing, external financing requirements, and commercialization progress when evaluating JOBY in the future. I would retain the existing model structure while making certification-delay sensitivity a more prominent part of future committee reviews. The test demonstrated that even a relatively modest operational setback can have disproportionately large financial consequences without necessarily changing the final portfolio allocation.
+
+*Transcription note: Tobey wrote the two answers above after the run and pasted them into the Claude session on 2026-12-10; Claude copied them word for word.*

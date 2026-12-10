@@ -108,4 +108,4 @@ Two parts, because the course asks for two:
 Connect your models early. Mine each looked finished. The most useful finding of the semester
 came from making one of them read the other's output.
 
-The code, the memo and the validation record are on GitHub: `tobeyuhm/Tobey-Uhm-Capstone`.
+The code, the memo and the validation record are on GitHub: `tobeyuhm/Tobey-Uhm-Capstone-Project`.

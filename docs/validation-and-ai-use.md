@@ -14,7 +14,7 @@ Tobey Uhm - FIN 43900 Capstone - decision as of November 30, 2026.
 **Status of this record on December 10, 2026.** Sections 1 to 5 are complete and were executed.
 The locked experiment (section 7) was run after the prediction was committed. Still PENDING and
 marked where they occur: the real Purdue GenAI Studio run (section 6.3), my review of it and the
-challenged case (section 6.4), and my own diagnosis in Part B of the locked record. Nothing in this document reports a result that was not run.
+challenged case (section 6.4). Nothing in this document reports a result that was not run.
 
 ## 1. Sources and as-of boundary
 
@@ -229,7 +229,7 @@ Full record: [`docs/locked-changed-input.md`](locked-changed-input.md). Executed
 | Actual direction | The same on all 13 outputs (runway moved by +0.04 months) |
 | Sizes | Much larger than predicted. Base value $0.1151 to -$3.1469 (predicted $0.0921). New equity +$2,477M (predicted +$700M). 2030 revenue -51% (predicted -35%). First positive free cash flow 2038 (predicted 2036). Forward return -37.20% (predicted -35.82%) |
 | Decision effect | None, as predicted: DEFER at 0%; issuer cap 0%; four portfolios unchanged |
-| Failure diagnosis | Mechanics are recorded in Part B. **My own diagnosis and what I changed because of the test: PENDING - two fields in Part B are mine to write** |
+| Failure diagnosis | In Part B, in my words. In short: I treated a one-year delay as a proportional one-year setback and missed how an extra year of development spending and later revenue compound, and how little cushion the $0.12 base value had. No change to the model structure or to DEFER at 0%; certification-delay sensitivity becomes a standing item in committee reviews |
 
 Claude chose the input and wrote the baseline column before the run, did not run the changed
 input before the prediction commit was on GitHub, and ran it once afterwards at my request.
@@ -244,7 +244,7 @@ input before the prediction commit was on GitHub, and ran it once afterwards at 
 | U4 Action unchanged across the probability and horizon grid | Met (100% of 44 cells) |
 | U5 A real AI run is recorded and passes the guards | Not met - PENDING |
 | U6 My review of flagged AI items is complete | Not met - PENDING |
-| U7 Locked Changed-Input Record complete | Met by the engine's test (prediction commit recorded before the run). My written diagnosis in Part B is still PENDING |
+| U7 Locked Changed-Input Record complete | Met (prediction commit before the run; result and my diagnosis recorded) |
 
 With U5 and U6 open the system-use recommendation is REVISE. The rule is in
 `src/decision_engine.py :: system_use` and is shown on page 1 of the app.

@@ -2370,7 +2370,7 @@
  },
  "system_use": {
   "decision": "REVISE",
-  "why": "The engines and the action hold, but required evidence is incomplete: U5, U6, U7.",
+  "why": "The engines and the action hold, but required evidence is incomplete: U5, U6.",
   "criteria": [
    {
     "id": "U1",
@@ -2383,7 +2383,7 @@
     "id": "U2",
     "criterion": "All unit and integration tests pass",
     "met": true,
-    "evidence": "81 tests run, 0 failed or errored (2026-12-10T19:32:02+00:00); outputs/validation/test_output.txt",
+    "evidence": "81 tests run, 0 failed or errored (2026-12-10T19:46:06+00:00); outputs/validation/test_output.txt",
     "fatal": true
    },
    {
@@ -2415,8 +2415,8 @@
    {
     "id": "U7",
     "criterion": "Locked Changed-Input Record complete (prediction committed before the run)",
-    "met": false,
-    "evidence": "prediction not yet committed; experiment not run"
+    "met": true,
+    "evidence": "prediction commit 4adaead, run 2026-12-10T19:44:44+00:00"
    }
   ],
   "scope": "Screening and capping a single-company (JOBY) position in the Meridian reserve. Not approved for setting the core allocation: Project 2 rejected the optimizer for that use."

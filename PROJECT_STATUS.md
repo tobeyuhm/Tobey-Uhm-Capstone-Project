@@ -11,9 +11,9 @@ Last updated: December 10, 2026 (end of the build session with Claude).
 | 3 | Corporate model updated to the Q3 2026 10-Q; portfolio engine on November data | Done; regressions pass |
 | 4 | Purdue GenAI Studio component and ten guards | Built and tested with synthetic fixtures. **No real run yet** |
 | 5 | Web app, 7 pages | Done; checked in a browser |
-| 6 | Tests, cross-component tests, locked experiment prepared | 81 tests pass; 12 of 12 cross-component; locked experiment **not run** |
+| 6 | Tests, cross-component tests, locked experiment prepared | 81 tests pass; 12 of 12 cross-component |
 | 7 | Memo, validation record, methodology, sources, launch post, scripts, manifest | Drafted from executed output; PENDING lines marked |
-| 8 | Locked experiment | **Waiting for Tobey's committed prediction** |
+| 8 | Locked experiment | Run once on Dec. 10, 2026 after prediction commit `4adaead` was on GitHub. Tobey's own diagnosis in Part B still to write |
 | 9 | Final reconciliation, audit, package | Audit done on the current state (`docs/rubric-audit.md`); final reconciliation after phase 8 |
 
 ## Verified results (baseline, November 30, 2026)
@@ -42,7 +42,7 @@ Last updated: December 10, 2026 (end of the build session with Claude).
 ## Open items and known weaknesses
 
 - No real AI reply recorded. Evidence state UNVERIFIED. (Rubric audit rows 8-9.)
-- Locked Changed-Input Record empty. (Row 10.)
+- Locked record: result recorded; Tobey's two diagnosis fields in Part B are open. (Row 10.)
 - Recommendation of record is a draft. (Rows 2, 16.)
 - Clean run done on a copy on the build machine, not yet from a GitHub clone on another computer.
 - Modelled Q4 2026 cash use is at the high end of management's guidance (disclosed).
@@ -50,11 +50,11 @@ Last updated: December 10, 2026 (end of the build session with Claude).
 
 ## What was not done, and why
 
-- **The locked experiment was not run and its result is not known.** The brief requires the
-  prediction first. No test, sensitivity or what-if in this repository uses `base_delay_years = 1`.
+- **The locked experiment was not run before the prediction was committed.** It was run once,
+  at 2026-12-10T19:44:44Z, after commit `4adaead` (containing the prediction) was on GitHub.
 - **No GenAI Studio call was made.** There was no key on the machine and Claude does not handle
   credentials. No reply was simulated.
-- **Nothing was committed or pushed.** Tobey's existing repositories were only read.
+- Tobey's existing Project 1 and Project 2 repositories were only read. This project was pushed to a new repository, `tobeyuhm/Tobey-Uhm-Capstone`, at Tobey's request.
 
 ## Commands
 

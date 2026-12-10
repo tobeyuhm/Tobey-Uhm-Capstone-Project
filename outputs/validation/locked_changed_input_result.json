@@ -1,0 +1,66 @@
+{
+  "experiment": {
+    "id": "LCI-01",
+    "control": "base_delay_years",
+    "old": 0,
+    "new": 1,
+    "units": "years of delay to FAA certification and first paid eVTOL service in the base case"
+  },
+  "prediction_commit": "4adaeade611c205835b259511e49b200f0879746",
+  "run_utc": "2026-12-10T19:44:44+00:00",
+  "python": "3.13.15",
+  "command": "python locked_test.py",
+  "ai_during_run": "closed - no model call; evidence gate read from disk: UNVERIFIED",
+  "before": {
+    "base_value_per_share": 0.11510231639672999,
+    "base_external_equity_needed_usd_m": 5141.509876491813,
+    "base_first_positive_fcff_year": 2035,
+    "base_revenue_2030_usd_m": 1156.328,
+    "probability_weighted_value_today": 0.7250439072991556,
+    "joby_forward_expected_annual_return": -0.3562425027569791,
+    "runway_months_binding": 15.734984048397596,
+    "issuer_cap_passed": 0.0,
+    "eligibility_tests_failed": [
+      "E1",
+      "E2",
+      "E4"
+    ],
+    "integrated_weights": {
+      "BIL": 0.8,
+      "ACWI": 0.2
+    },
+    "integrated_joby_weight": 0.0,
+    "integrated_net_return": 0.06763871538208718,
+    "integrated_volatility": 0.022119893178571562,
+    "satellite_5pct_forward_verdict": "PASS - every checkable rule",
+    "initiate_price_threshold": 0.0863267372975475,
+    "action": "DEFER INVESTMENT PENDING MILESTONES",
+    "joby_weight": 0.0
+  },
+  "after": {
+    "base_value_per_share": -3.146860167285073,
+    "base_external_equity_needed_usd_m": 7618.158492814806,
+    "base_first_positive_fcff_year": 2038,
+    "base_revenue_2030_usd_m": 564.022,
+    "probability_weighted_value_today": 0.673247864920627,
+    "joby_forward_expected_annual_return": -0.3719524501207969,
+    "runway_months_binding": 15.770477073203628,
+    "issuer_cap_passed": 0.0,
+    "eligibility_tests_failed": [
+      "E1",
+      "E2",
+      "E4"
+    ],
+    "integrated_weights": {
+      "BIL": 0.8,
+      "ACWI": 0.2
+    },
+    "integrated_joby_weight": 0.0,
+    "integrated_net_return": 0.06763871538208718,
+    "integrated_volatility": 0.022119893178571562,
+    "satellite_5pct_forward_verdict": "PASS - every checkable rule",
+    "initiate_price_threshold": 0.0,
+    "action": "DEFER INVESTMENT PENDING MILESTONES",
+    "joby_weight": 0.0
+  }
+}

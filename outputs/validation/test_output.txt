@@ -1,5 +1,5 @@
 python -m unittest discover -s tests -v
-Python 3.13.15 | 2026-12-10T19:31:50+00:00
+Python 3.13.15 | 2026-12-10T19:45:47+00:00
 
 test_http_401_and_bad_shape (tests.test_ai_validation.ApiCall.test_http_401_and_bad_shape) ... ok
 test_manual_protocol_uses_the_same_prompt_and_guards (tests.test_ai_validation.ApiCall.test_manual_protocol_uses_the_same_prompt_and_guards) ... ok
@@ -84,6 +84,6 @@ test_decision_date (tests.test_portfolio.Project2Regression.test_decision_date) 
 test_joby_trailing_mean_was_22_68 (tests.test_portfolio.Project2Regression.test_joby_trailing_mean_was_22_68) ... ok
 
 ----------------------------------------------------------------------
-Ran 81 tests in 4.720s
+Ran 81 tests in 6.310s
 
 OK

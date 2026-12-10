@@ -9,7 +9,7 @@ Decision as of **2026-11-30** (information cutoff 2026-11-30; balance sheet 2026
 ## Two-part recommendation
 
 1. **Investment action: DEFER INVESTMENT PENDING MILESTONES** - JOBY weight **0%** ($0.0M of the $100M reserve). Engine proposal: DEFER INVESTMENT PENDING MILESTONES at 0%.
-2. **System use: REVISE** - engine proposal: REVISE. The engines and the action hold, but required evidence is incomplete: U5, U6, U7. Scope: Screening and capping a single-company (JOBY) position in the Meridian reserve. Not approved for setting the core allocation: Project 2 rejected the optimizer for that use.
+2. **System use: REVISE** - engine proposal: REVISE. The engines and the action hold, but required evidence is incomplete: U5, U6. Scope: Screening and capping a single-company (JOBY) position in the Meridian reserve. Not approved for setting the core allocation: Project 2 rejected the optimizer for that use.
 
 **Why (computed)**
 
@@ -99,12 +99,12 @@ $4.02 needs **1.68x** the base fleet in every year (about 537 aircraft in averag
 | Criterion | Met | Evidence |
 |---|---|---|
 | U1 Reused engines reproduce Project 1 ($0.34 base) and Project 2 (BIL 85% / ACWI 15%) | yes | Project 1 base value $0.3351 (expected $0.34); Project 2 constrained {'BIL': 0.85, 'ACWI': 0.15} (expected BIL 0.85 / ACWI 0.15); JOBY trailing mean 22.68% (expected 22.68%) |
-| U2 All unit and integration tests pass | yes | 81 tests run, 0 failed or errored (2026-12-10T19:32:02+00:00); outputs/validation/test_output.txt |
+| U2 All unit and integration tests pass | yes | 81 tests run, 0 failed or errored (2026-12-10T19:46:06+00:00); outputs/validation/test_output.txt |
 | U3 Cross-component tests behave as specified | yes | 12 of 12 cross-component tests behave as specified |
 | U4 Action unchanged across the probability and horizon grid | yes | 100% of 44 cells keep the action |
 | U5 A real AI evidence run is recorded and passes the guards | **no** | no run recorded: evidence state UNVERIFIED, gates closed |
 | U6 Human review of flagged AI items is complete | **no** | no run to review |
-| U7 Locked Changed-Input Record complete (prediction committed before the run) | **no** | prediction not yet committed; experiment not run |
+| U7 Locked Changed-Input Record complete (prediction committed before the run) | yes | prediction commit 4adaead, run 2026-12-10T19:44:44+00:00 |
 
 ## Reversal triggers
 

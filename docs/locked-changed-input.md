@@ -107,33 +107,52 @@ I am least confident in A12, the satellite test, because its outcome depends on 
 
 ## Part B - result (after the run)
 
-Fill in after `python locked_test.py`. Copy numbers from
-`outputs/validation/locked_changed_input_result.md`; do not retype from memory.
+Numbers copied by Claude from `outputs/validation/locked_changed_input_result.md` on 2026-12-10,
+after the run. Part A above was not edited after commit `4adaead`.
 
 | Field | Value |
 |---|---|
-| Prediction commit id (printed by the script) | PENDING |
-| Run time, UTC (printed by the script) | PENDING |
+| Prediction commit id | `4adaeade611c205835b259511e49b200f0879746` (GitHub commit time 2026-12-10T19:44:13Z) |
+| Run time, UTC | 2026-12-10T19:44:44Z |
 | Command | `python locked_test.py` |
+| AI during the run | closed; no model call; evidence gate read from disk (UNVERIFIED) |
 
-| # | Output | Before | After | Predicted direction | Actual direction | Match? |
-|---|---|---|---|---|---|---|
-| A1 | Base-case value per share | $0.1151 | PENDING | | | |
-| A2 | Base-case new equity needed | $5,142M | PENDING | | | |
-| A3 | Base-case 2030 revenue | $1,156M | PENDING | | | |
-| A4 | First positive free-cash-flow year | 2035 | PENDING | | | |
-| A5 | Probability-weighted value today | $0.7250 | PENDING | | | |
-| A6 | Forward expected annual return | -35.62% | PENDING | | | |
-| A7 | Binding runway (months) | 15.7 | PENDING | | | |
-| A8 | Eligibility tests that fail | E1, E2, E4 | PENDING | | | |
-| A9 | Issuer cap passed | 0% | PENDING | | | |
-| A10 | Integrated weights | BIL 80% / ACWI 20% | PENDING | | | |
-| A11 | Integrated net expected return | 6.76% | PENDING | | | |
-| A12 | Satellite forward, core + 5% JOBY | PASS | PENDING | | | |
-| A13 | Investment action | DEFER, 0% | PENDING | | | |
+| # | Output | Before | After | Predicted | Predicted direction | Actual direction | Direction match? |
+|---|---|---|---|---|---|---|---|
+| A1 | Base-case value per share | $0.1151 | **-$3.1469** (floored at $0 for returns) | $0.0921 | Down | Down | Yes; size far larger than predicted |
+| A2 | Base-case new equity needed | $5,142M | **$7,618M** (+$2,477M) | $5,842M (+$700M) | Up | Up | Yes; size about 3.5x the prediction |
+| A3 | Base-case 2030 revenue | $1,156M | **$564M** (-51%) | $751M (-35%) | Down | Down | Yes; larger fall |
+| A4 | First positive free-cash-flow year | 2035 | **2038** (3 years later) | 2036 (1 year later) | Later | Later | Yes; 3 years, not 1 |
+| A5 | Probability-weighted value today | $0.7250 | **$0.6732** (-$0.052) | $0.7130 (-$0.012) | Down | Down | Yes; larger fall |
+| A6 | Forward expected annual return | -35.62% | **-37.20%** (-1.58 points) | -35.82% (-0.2 points) | Down | Down | Yes; larger fall |
+| A7 | Binding runway (months) | 15.7 | **15.8** (15.735 to 15.771) | 15.7 | Same | Up very slightly | Essentially yes (+0.04 months) |
+| A8 | Eligibility tests that fail | E1, E2, E4 | **E1, E2, E4** | E1, E2, E4 | Same | Same | Yes |
+| A9 | Issuer cap passed | 0% | **0%** | 0% | Same | Same | Yes |
+| A10 | Integrated weights | BIL 80% / ACWI 20% | **BIL 80% / ACWI 20%** | Same | Same | Same | Yes |
+| A11 | Integrated net expected return | 6.76% | **6.76%** | 6.76% | Same | Same | Yes |
+| A12 | Satellite forward, core + 5% JOBY | PASS | **PASS** | PASS | Same | Same | Yes |
+| A13 | Investment action | DEFER, 0% | **DEFER, 0%** | DEFER, 0% | Same | Same | Yes |
 
-**Decision effect (actual):** PENDING
+Also recorded by the script: the price at which test E2 would pass fell from $0.0863 to $0.00,
+because 75% of a negative base value cannot be a positive price.
 
-**Where my prediction and the result differ, and why (failure diagnosis):** PENDING
+**Decision effect (actual):** none. The action stays DEFER INVESTMENT PENDING MILESTONES at 0%,
+the issuer cap stays 0%, and the four portfolios do not change. This matches the prediction.
 
-**What I changed in the system or the recommendation because of this test:** PENDING
+**Mechanics of the differences (written by Claude from the model after the run; not Tobey's diagnosis):**
+
+- A1, A2, A4. The delay does more than move revenue one year. `delayed_certification` also holds
+  development-stage R&D, SG&A and capital spending for an extra year, and the later ramp means
+  the 2031 fleet is smaller when the model starts converging to steady state. The base value was
+  only $0.12 on an enterprise value near -$1.3 billion, so it had almost no cushion: the extra
+  losses and the extra $2.5 billion of equity push it well below zero.
+- A3. 2030 is a ramp year. One year later on a steep ramp removes about half of that year's
+  eVTOL revenue, not a third.
+- A5, A6. The base value is floored at zero when returns are computed, so its whole contribution
+  (45% x $0.1151 = $0.052) disappears. The prediction assumed the base value would stay positive.
+- A7. The runway uses modelled FY2027 burn. With no paid service in 2027 the model's 2027 cash
+  use is marginally lower, so the runway is 0.04 months longer.
+
+**Where my prediction and the result differ, and why (failure diagnosis, in my own words):** TOBEY:
+
+**What I changed in the system or the recommendation because of this test:** TOBEY:

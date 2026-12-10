@@ -12,14 +12,14 @@ is used only after my guards and my review. The analysis and the decision are mi
 **To:** Meridian Foundation Reserve investment committee (fictional)
 **From:** Tobey Uhm, lead analyst
 **Decision as of:** November 30, 2026 (information cutoff the same day)
-**Status:** DRAFT. Items marked PENDING close when the AI run, my review and the locked test are done.
+**Status:** DRAFT. Items marked PENDING close when the AI run and my review of it are done.
 
 ## 1. Recommendation
 
 1. **Investment action: DEFER investment pending milestones. Hold 0% of the reserve in JOBY.**
-2. **System use: REVISE today.** The engines, tests and cross-component tests pass. Three
-   evidence items are open: a recorded Purdue GenAI Studio run, my review of its flagged items,
-   and the Locked Changed-Input Record. When all three are complete and nothing fails, my
+2. **System use: REVISE today.** The engines, tests and cross-component tests pass. Two
+   evidence items are open: a recorded Purdue GenAI Studio run and my review of its flagged
+   items. When both are complete and nothing fails, my
    recommendation becomes **APPROVE, for one use only: screening and capping a single-company
    position such as JOBY.** It is not approved for setting the core allocation. Project 2
    rejected the optimizer for that use, and nothing here changes that.
@@ -102,8 +102,11 @@ AI quote and a liquidity shortfall. Details: `docs/validation-and-ai-use.md`.
 
 - **AI evidence run:** PENDING. Until a real reply is recorded the evidence state is UNVERIFIED and
   every gate is closed. The decision above does not depend on the AI opening a gate.
-- **Locked Changed-Input Record (LCI-01, base case delayed one year):** PENDING. My prediction
-  must be committed before the run.
+- **Locked Changed-Input Record (LCI-01, base case delayed one year):** run on December 10, 2026,
+  after my prediction was committed (`4adaead`). I predicted every direction correctly and the
+  decision effect (none). I underestimated the sizes: the base value fell from $0.12 to -$3.15,
+  not to $0.09, and new equity needed rose by $2.5 billion, not $0.7 billion. A one-year slip
+  erases the base case. That supports DEFER and shows how thin the base value is.
 
 ## 5. What the system cannot establish
 

@@ -1,0 +1,94 @@
+Corrected transcript - Video 2 - Technical overview
+Tobey Uhm - FIN 43900 Fall 2026 Capstone
+Source: prepared from docs/video-2-script.md. Tobey stated on December 10, 2026 that he read the script verbatim; this text has not been compared with the YouTube captions.
+Section labels in [brackets] are not spoken.
+
+[Statements]
+
+I'm Tobey Uhm. This is Video 2 of my FIN 43900 capstone, the technical overview.
+
+I used Claude, from Anthropic, in the Claude Code desktop app, model Claude Fable 5.2, in December 2026, to recover my Project 1 and Project 2 work, write the integration code and tests, and draft my documents and scripts. Inside the system, a Purdue GenAI Studio model classifies sentences from Joby's filings. Its output is used only after my guards and my review. The analysis and the decision are mine. This is a course project on a fictional client. It is education, not investment advice.
+
+[Architecture]
+
+The system has five parts.
+
+The corporate component is my Project 1 model, in the joby folder. It values Joby Aviation.
+
+The investment component is my Project 2 engine, in the p2 folder. It holds the mandate for the Meridian reserve and an optimizer.
+
+Between them is a bridge, in src. Three inputs cross it. The Treasury yield goes from the portfolio side to the valuation. The forward return and the issuer cap go from the valuation to the portfolio.
+
+The fourth part is the AI evidence component. The fifth is a decision engine that turns the numbers into an action.
+
+Everything is standard-library Python. There is nothing to install.
+
+[Corporate component and data]
+
+The decision date is November 30, 2026. The newest filing before it is the third-quarter 10-Q, filed November 5. Every number in this file carries a source id and a label: history, market, guidance or judgment.
+
+Cash and short-term investments are 2.2 billion dollars. I subtract 450 million committed to the Resonant acquisition. I do not count Toyota's 250 million or the 620 million of at-the-market capacity, because the filing says those are conditional. Runway at my modelled burn is 15.7 months.
+
+Revenue last quarter was 55 million. 53 of it was Blade helicopter revenue. eVTOL passenger revenue was zero.
+
+[Interface 1]
+
+Project 1 used a risk-free rate I typed in: 4.20 percent. Now shared_risk_free reads the 10-year yield from Project 2's Treasury file, with a one-day lag: 4.94 percent. If the stored value and the curve differ by more than one basis point, or the curve is more than seven days old, the run stops with an error.
+
+[Interface 2]
+
+Three scenarios. Bear: certification two years late. The model value is negative, so equity is floored at zero. Base: 12 cents. Bull: 3 dollars 37. The price is 4.02.
+
+forward_return converts these into one number. Each value grows at the cost of equity, 13.94 percent, for three years. I probability-weight the three future prices: 35, 45 and 20 percent. The expected price is a dollar seven. Against 4.02 today, that is minus 35.6 percent a year.
+
+That number goes into Project 2's run_decision as mu_override_pct. It replaces the trailing 36-month mean, which is plus 12.3 percent. A test confirms the optimizer received exactly the number the valuation produced.
+
+[Interface 3]
+
+Project 1 had an initiate rule in words. Here it is four tests. E1: is a type certificate evidenced. E2: is the price at or below 75 percent of base value. E3: is the runway at least 12 months. E4: does the forward return meet the 6.5 percent objective.
+
+Three fail today. So the issuer cap passed to the optimizer is zero instead of eight percent.
+
+[Investment component]
+
+The optimizer is unchanged from Project 2. It searches a 5 percent grid for the lowest-volatility portfolio that meets every mandate rule.
+
+Four portfolios: the Project 2 process, the integrated run, Joby excluded, and the bear case. All four are 80 percent T-bills and 20 percent global stocks. Net expected return 6.76 percent. Volatility 2.2 percent.
+
+So the optimizer never held Joby. That surprised me. The reason is that it minimises volatility and Joby's is 80 percent.
+
+The disagreement shows up here. An 8 percent Joby position passes every mandate rule on the trailing mean. On the forward return it fails the loss limit.
+
+[The AI component]
+
+classify_disclosures posts to the Purdue GenAI Studio chat completions endpoint. The key comes from an environment variable. It is never in the repository.
+
+The prompt gives the model 14 passages and a fixed list of labels. The reply must be JSON.
+
+Then validate_response runs ten guards. G5: the quote must be in the passage word for word. G7: forward-looking words cannot be labelled completed. G8: any probability, valuation or weight in the reply is rejected. G10: the run must cover certification, service and liquidity.
+
+derive_gate turns accepted items into an evidence state. That state selects one of three probability sets I wrote in advance, and it decides whether test E1 can pass. With no valid run, the state is unverified and every gate is closed.
+
+Four real replies are in the run log, all through the manual protocol. Runs one and two, from gemma4, failed guard G2: a topic name in the classification field. Run three, from codellama, failed G1: no JSON. Each time the evidence state stayed unverified.
+
+Run four, from gpt-oss 120b, passed coverage. Eleven accepted, four rejected. G7 rejected "substantially completed" labelled as a completed milestone. G7 also rejected 620 million of share-sale capacity labelled as available liquidity. G5 rejected two quotes the model had shortened with an ellipsis. The evidence state is now PRE_CERT. That uses the same probability set as before, so no number moved. The run confirmed the closed gate; it did not open one.
+
+[Tests, run live]
+
+81 tests. They include the regression: Project 1 still gives 34 cents and Project 2 still gives 85 and 15 on their original data.
+
+Twelve cross-component tests. A stale Treasury curve stops the run. A price mismatch stops the run. Probabilities that sum to 140 percent stop the run. A fabricated AI quote is rejected. A cash shortfall changes the action to exclude.
+
+[Locked changed-input test]
+
+One input is locked: a one-year delay to base-case certification. locked_test.py refuses to run until my prediction is committed and pushed. It records the commit id.
+
+Prediction commit 4adaead. The run was 31 seconds later. Base value went from 12 cents to minus 3.15. New equity from 5.1 to 7.6 billion. Forward return from minus 35.6 to minus 37.2 percent. Weights, cap and action did not change. I had every direction right and the sizes too small.
+
+[Reproduce it; limits]
+
+Clone the repository. Run python app.py. Run python analysis.py for the report.
+
+Limits. The valuation rests on a business with no revenue yet. The probabilities are my judgment. The ETF returns are trailing means. The risk numbers assume normal returns. The AI reads only the passages I give it. And the system covers one company and one mandate.
+
+Thank you.

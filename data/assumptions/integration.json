@@ -1,0 +1,38 @@
+{
+  "_readme": "Every assumption the integration layer adds on top of Project 1 (data/corporate/) and Project 2 (data/assumptions/mandate.json). All are analyst judgment (label J4-J6 in docs/source-register.md) unless a source is named. Probabilities are decimals and must sum to 1.",
+  "decision_date": "2026-11-30",
+  "information_cutoff": "2026-11-30",
+  "convergence_horizon_years": 3,
+  "convergence_note": "J4. Years over which the market price is assumed to converge to scenario intrinsic value. Three years covers the Project 1 deadline for the type certificate (Dec. 31, 2027) plus the first quarters of paid service. Tested 1-5 years.",
+  "scenarios": {
+    "bear": {"label": "Bear: certification and paid launch delayed 2 years", "delay_years": 2, "fleet_multiplier": 1.0, "accelerated": false},
+    "base": {"label": "Base: paid eVTOL service from 2027, 320 aircraft in average service by 2031", "delay_years": 0, "fleet_multiplier": 1.0, "accelerated": false},
+    "bull": {"label": "Bull: +40% fleet and +10% utilization", "delay_years": 0, "fleet_multiplier": 1.0, "accelerated": true}
+  },
+  "probability_sets": {
+    "_note": "J5. Written before any AI run. The validated evidence state selects the set; neither the AI nor the optimizer can change the numbers.",
+    "PRE_CERT": {"bear": 0.35, "base": 0.45, "bull": 0.20},
+    "CERTIFIED": {"bear": 0.20, "base": 0.50, "bull": 0.30},
+    "PAID_SERVICE": {"bear": 0.10, "base": 0.50, "bull": 0.40}
+  },
+  "gate": {
+    "_note": "Project 1 initiate rule and Project 2 JOBY trigger, turned into code. An ineligible JOBY has an issuer cap of 0% in the portfolio model.",
+    "initiate_price_to_base_value_max": 0.75,
+    "min_runway_months": 12,
+    "type_certificate_deadline": "2027-12-31",
+    "issuer_cap_when_ineligible": 0.0
+  },
+  "satellite": {
+    "_note": "J6. The policy core is the middle of the reserve range Project 2 recommended. A satellite is funded pro rata from the core's non-reserve assets (ACWI, AGG) so the payout reserve is untouched.",
+    "core": {"ACWI": 0.575, "AGG": 0.375, "BIL": 0.05},
+    "sizes": [0.05, 0.08],
+    "max_bear_loss_share_of_reserve": 0.03,
+    "max_bear_loss_note": "A funded position may not lose more than one year of payouts ($3.0M = 3% of the reserve) in the bear case."
+  },
+  "tolerances": {
+    "risk_free_abs": 0.0001,
+    "price_rel": 0.01,
+    "curve_max_age_days": 7,
+    "corporate_data_max_age_days": 135
+  }
+}

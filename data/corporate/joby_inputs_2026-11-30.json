@@ -1,0 +1,272 @@
+{
+  "_readme": "Capstone update of the Project 1 input file. Same structure and units (USD millions unless a key says otherwise; shares in millions; rates are decimals). 'src' points to docs/source-register.md. 'label' is History (reported fact), Market (observed price/rate), Guidance (management statement) or Judgment (analyst assumption). Changed from Project 1: balance sheet Sept. 30, 2026 (Q3 10-Q), price and share count, nine-month actuals with a Q4 stub, FY2026 plan re-based to Q3 results and the Nov. 4 guidance, and R&D/SG&A paths re-based to the Q3 run-rate. Fleet, utilization, fare, margins and the convergence block are unchanged from Project 1.",
+  "company": "Joby Aviation, Inc. (NYSE: JOBY; CIK 0001819848)",
+  "valuation_date": "2026-11-30",
+  "balance_sheet_date": "2026-09-30",
+  "decision_user": "Meridian Foundation Reserve investment committee (no current JOBY position)",
+  "decision_options": [
+    "initiate a limited conditional position",
+    "defer pending milestones (0%)",
+    "exclude"
+  ],
+  "market": {
+    "share_price": {
+      "value": 4.02,
+      "date": "2026-11-30",
+      "label": "Market",
+      "src": "M1",
+      "note": "Nov. 30, 2026 close (Yahoo Finance); equals the 2026-11 month-end price in data/portfolio/prices_monthly.csv."
+    },
+    "risk_free_rate": {
+      "value": 0.0494,
+      "label": "Market",
+      "src": "M2",
+      "note": "SHARED INPUT. 10-year Treasury par yield known on the decision date (observation 2026-11-27, one-business-day lag), read at run time from the portfolio component's curve file by src/integration.py. The stored value is a cross-check; a mismatch above 1 bp stops the run. Project 1 used 4.20% from the 10-Q warrant note."
+    },
+    "equity_risk_premium": {
+      "value": 0.05,
+      "label": "Judgment",
+      "src": "J1"
+    },
+    "beta": {
+      "value": 1.8,
+      "label": "Judgment",
+      "src": "J1",
+      "note": "Pre-commercial, high-volatility aerospace; tested 1.4-2.2 in sensitivity."
+    },
+    "pretax_cost_of_debt": {
+      "value": 0.08,
+      "label": "Judgment",
+      "src": "J1",
+      "note": "Straight-debt yield for an unrated, loss-making issuer; the 0.75% coupon reflects the conversion option, not the cost of debt."
+    },
+    "marginal_tax_rate": {
+      "value": 0.24,
+      "label": "Judgment",
+      "src": "J1",
+      "note": "21% federal + ~3% net state."
+    }
+  },
+  "opening_balance_sheet": {
+    "_src": "C1 - Q3 2026 10-Q condensed consolidated balance sheet, Sept. 30, 2026 (XBRL: CashCashEquivalentsAndShortTermInvestments, PropertyPlantAndEquipmentNet, Assets, LongTermDebt, Liabilities, StockholdersEquity)",
+    "cash_and_short_term_investments": 2197.866,
+    "ppe_net": 241.535,
+    "total_assets": 2687.192,
+    "long_term_debt_carrying": 702.571,
+    "total_liabilities": 940.376,
+    "stockholders_equity": 1746.816
+  },
+  "bridge_claims": {
+    "_src": "C1 - Q3 2026 10-Q Notes 6 and 7",
+    "convertible_notes_principal": 690.0,
+    "convertible_notes_fair_value": 494.6,
+    "convertible_conversion_price": 14.19,
+    "convertible_if_converted_shares": 48.634374,
+    "mortgage_loan_principal": 30.75,
+    "warrant_liability_fair_value": 12.139,
+    "blade_ebitda_earnout_max": 0.0,
+    "_notes": "2032 notes fair value $494.6M at Sept. 30, 2026 (Level 2). Public warrants expired Aug. 10, 2026; $12.139M is XBRL WarrantsAndRightsOutstanding (Delta warrant, second tranche). The Blade EBITDA earnout was settled on Sept. 8, 2026 with 2,419,801 shares, which are in the basic count, so the claim is zero."
+  },
+  "share_count": {
+    "_src": "C1 - Q3 2026 10-Q cover page (Nov. 2, 2026) and antidilution table (Sept. 30, 2026)",
+    "basic_shares_outstanding": 1016.642259,
+    "basic_shares_date": "2026-11-02",
+    "unvested_rsus": 54.63577,
+    "unvested_restricted_stock_awards": 0.334803,
+    "unvested_early_exercised_options": 0.445552,
+    "options_outstanding": 4.899866,
+    "options_note": "Weighted-average strike not extracted; all options counted as if exercised at zero strike (maximum dilution, ~0.5% of shares).",
+    "warrant_note": "The Delta warrant is deducted at its $12.1M reported value rather than added as shares, to avoid double counting.",
+    "earnout_note": "Sponsor earnout shares are legally outstanding and already in the basic count; the earnout liability is therefore not also deducted."
+  },
+  "tax": {
+    "federal_nol_2025_12_31": 1662.0,
+    "nol_src": "S3 \u2014 FY2025 10-K income-tax note",
+    "nol_usage_limit": 0.8,
+    "nol_note": "Post-2017 federal NOLs offset at most 80% of taxable income. FY2026 losses are added to the pool."
+  },
+  "operating_plan": {
+    "_note": "Calendar-year drivers. 2026 is the full fiscal year; the model removes nine-month actuals to get the Q4 stub. Fleet, utilization, fare and margins are the Project 1 judgment, unchanged. FY2026 lines are re-based to nine-month actuals plus a Q4 at about the Q3 run-rate; services revenue is the Nov. 4 guidance midpoint ($135-140M) grown 8% a year; R&D and SG&A paths start from the Q3 run-rate (R&D $208.6M, SG&A $85.6M a quarter).",
+    "years": [
+      2026,
+      2027,
+      2028,
+      2029,
+      2030,
+      2031
+    ],
+    "avg_commercial_fleet": [
+      0,
+      8,
+      35,
+      100,
+      200,
+      320
+    ],
+    "flight_hours_per_aircraft": [
+      0,
+      600,
+      1000,
+      1400,
+      1800,
+      2000
+    ],
+    "revenue_per_flight_hour_usd": [
+      2500,
+      2500,
+      2562.5,
+      2626.6,
+      2692.3,
+      2759.6
+    ],
+    "services_revenue": [
+      137.5,
+      148.5,
+      160.4,
+      173.2,
+      187.1,
+      202.0
+    ],
+    "evtol_gross_margin": [
+      0.0,
+      -0.2,
+      0.1,
+      0.3,
+      0.4,
+      0.45
+    ],
+    "services_gross_margin": [
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "research_and_development": [
+      785.0,
+      830.0,
+      790.0,
+      740.0,
+      690.0,
+      660.0
+    ],
+    "selling_general_admin": [
+      305.0,
+      345.0,
+      375.0,
+      415.0,
+      470.0,
+      530.0
+    ],
+    "capex": [
+      160.0,
+      300.0,
+      380.0,
+      460.0,
+      520.0,
+      560.0
+    ],
+    "label": "Judgment",
+    "src": "J2"
+  },
+  "convergence": {
+    "_note": "2032-2040: rule-based fade from the 2031 explicit year to a steady state, run through the same integrated statement engine. R&D grows 2%/yr and SG&A grows at half the revenue growth rate (fixed-cost leverage), each floored at a steady-state share of revenue; gross margin converges over four years; growth capex = revenue increase / sales-to-capital.",
+    "years": [
+      2032,
+      2033,
+      2034,
+      2035,
+      2036,
+      2037,
+      2038,
+      2039,
+      2040
+    ],
+    "revenue_growth": [
+      0.5,
+      0.4,
+      0.3,
+      0.22,
+      0.16,
+      0.12,
+      0.09,
+      0.06,
+      0.04
+    ],
+    "steady_state_gross_margin": 0.4,
+    "gross_margin_convergence_years": 4,
+    "rnd_nominal_growth": 0.02,
+    "steady_state_rnd_pct_revenue": 0.08,
+    "sga_growth_share_of_revenue_growth": 0.5,
+    "steady_state_sga_pct_revenue": 0.1,
+    "sales_to_capital": 2.5,
+    "label": "Judgment",
+    "src": "J3"
+  },
+  "other_drivers": {
+    "depreciation_rate_on_opening_ppe": 0.2,
+    "depreciation_src": "S3/S4 \u2014 FY2025 D&A $40.2M on opening PP&E $121.0M (33%); H1 2026 annualized $45.7M on $146.6M (31%). 20% used because new fleet assets have longer lives (Judgment).",
+    "nwc_pct_of_revenue_change": 0.05,
+    "interest_income_rate_on_cash": 0.035,
+    "minimum_liquidity": 500.0,
+    "equity_issue_discount_to_price": 0.1
+  },
+  "terminal": {
+    "growth": 0.03,
+    "return_on_new_invested_capital": 0.15,
+    "label": "Judgment",
+    "src": "J3",
+    "note": "3% nominal growth is below a defensible long-run U.S. nominal GDP growth rate (~4%). Terminal reinvestment = g / RONIC."
+  },
+  "information_cutoff": "2026-11-30",
+  "ytd_actual": {
+    "_src": "C1 - Q3 2026 10-Q statements of operations and cash flows, nine months ended Sept. 30, 2026",
+    "revenue": 117.974,
+    "passenger_revenue_blade": 111.153,
+    "other_revenue": 6.821,
+    "evtol_passenger_revenue": 0.0,
+    "cost_of_revenue": 86.12,
+    "research_and_development": 580.731,
+    "selling_general_admin": 223.683,
+    "depreciation_and_amortization": 34.945,
+    "capex": 131.299,
+    "stock_based_compensation": 150.681,
+    "net_cash_used_in_operating_activities": 486.219,
+    "net_loss": 567.223
+  },
+  "stub_fraction": 0.25,
+  "stub_label": "2026 Q4",
+  "q3_2026_actual": {
+    "_src": "C1",
+    "revenue": 55.089,
+    "passenger_revenue_blade": 53.225,
+    "other_revenue": 1.864,
+    "cost_of_revenue": 39.019,
+    "research_and_development": 208.599,
+    "selling_general_admin": 85.568,
+    "operating_loss": 278.097,
+    "net_loss": 211.83,
+    "net_cash_used_in_operating_activities": 168.637,
+    "capex": 24.74,
+    "stock_based_compensation": 54.665
+  },
+  "liquidity": {
+    "_src": "C1 (MD&A, Liquidity and Capital Resources) and C2 (Nov. 4, 2026 earnings release)",
+    "cash_and_cash_equivalents": 521.527,
+    "short_term_investments": 1676.339,
+    "restricted_cash": 1.447,
+    "h2_2026_cash_use_guidance": [
+      385.0,
+      415.0
+    ],
+    "conditional_sources": {
+      "toyota_second_tranche": 250.0,
+      "atm_remaining_capacity": 620.0
+    },
+    "committed_uses": {
+      "resonant_cash_consideration": 450.0
+    },
+    "note": "Conditional sources are NOT cash: Toyota's $250M is 'subject to certain closing conditions'; the ATM is capacity the company 'may offer and sell', and using it issues shares. They are counted only if validated evidence classifies them as available (src/integration.py, gate G3). The Resonant cash consideration (about $500M less about $50M of stock) is a committed use once the deal closes."
+  }
+}

@@ -1,0 +1,4 @@
+# No third-party packages. The whole system runs on the Python standard library (tested on Python 3.13).
+# Reason: this build machine blocks compiled packages (numpy, pandas, Streamlit) under Windows
+# Application Control, so the app is a standard-library http.server app, like Project 2's.
+# `pip install -r requirements.txt` is therefore a no-op and is not needed.

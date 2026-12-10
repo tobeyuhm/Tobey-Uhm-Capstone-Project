@@ -1,0 +1,43 @@
+{
+ "first_month": "2012-01",
+ "last_month": "2026-11",
+ "as_run": {
+  "annual_return": 0.06281810344166194,
+  "volatility": 0.07054731779707622,
+  "max_drawdown": -0.1313691875715487,
+  "worst_calendar_year": "2022",
+  "worst_calendar_year_return": -0.10839197319174887
+ },
+ "gated": {
+  "annual_return": 0.06405108468025023,
+  "volatility": 0.06969960650905216,
+  "max_drawdown": -0.1313691875715487,
+  "worst_calendar_year": "2022",
+  "worst_calendar_year_return": -0.10839197319174887
+ },
+ "as_run_stops": 3,
+ "gated_stops": 4,
+ "rebalances_changed": [
+  {
+   "rebalance": "2024-12",
+   "as_run_weights": {
+    "BIL": 0.55,
+    "ACWI": 0.4,
+    "JOBY": 0.05
+   },
+   "gated_weights": {
+    "ACWI": 0.6,
+    "AGG": 0.4
+   },
+   "as_run_feasible": true,
+   "gated_feasible": false,
+   "joby_usd_m_as_run": 5.0,
+   "following_year": "2025",
+   "as_run_return": 0.14321630172118205,
+   "gated_return": 0.16322640422985057
+  }
+ ],
+ "joby_held_as_run": [
+  "2024-12"
+ ]
+}

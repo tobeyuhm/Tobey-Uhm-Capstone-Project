@@ -1,0 +1,246 @@
+# Validation and AI Use
+
+**AI use.** I used Claude (Anthropic; Claude Code desktop app, model Claude Fable 5.2, December
+2026) to recover my Project 1 and Project 2 work, write the integration code and tests, and draft
+my documents and video scripts. Inside the system, a Purdue GenAI Studio model classifies
+sentences from Joby's filings (`src/ai_evidence.py`, function `classify_disclosures`); its output
+is used only after my guards and my review. The analysis and the decision are mine.
+
+**Education, not investment advice.** This is a FIN 43900 course project on a fictional client
+(the Meridian Foundation Reserve). It is education, not investment advice.
+
+Tobey Uhm - FIN 43900 Capstone - decision as of November 30, 2026.
+
+**Status of this record on December 10, 2026.** Sections 1 to 5 are complete and were executed.
+Three items are PENDING and are marked where they occur: the real Purdue GenAI Studio run
+(section 6.3), my review of it and the challenged case (section 6.4), and the Locked
+Changed-Input Record (section 7). Nothing in this document reports a result that was not run.
+
+## 1. Sources and as-of boundary
+
+| Item | Source | As of | Known on |
+|---|---|---|---|
+| Joby balance sheet, income statement, cash flow, share count | Form 10-Q for the quarter ended Sept. 30, 2026 (C1) | Sept. 30, 2026; cover-page shares Nov. 2, 2026 | Filed Nov. 5, 2026 |
+| Guidance, quarter highlights | Form 8-K Exhibit 99.1 (C2) | Nov. 4, 2026 | Nov. 4, 2026 |
+| JOBY and ETF month-end prices | Yahoo Finance adjusted close (M1) | Through Nov. 30, 2026 | Same day |
+| Treasury par yields | U.S. Treasury daily curve (M2) | Observation Nov. 27, 2026 | One-business-day lag, as in Project 2 |
+| Mandate | Project 2's mandate file (P2), here `data/assumptions/mandate.json`, date changed to Nov. 30, 2026 | | |
+| Operating drivers, beta, equity risk premium, probabilities | My judgment (J1 to J6) | Nov. 30, 2026 | |
+
+Nothing dated after November 30, 2026 is used. `tools/download_data.py` filters Treasury rows to
+the cutoff. `data/portfolio/data_snapshot.json` holds the download time and a SHA-256 hash of each
+data file. The data was downloaded on December 10, 2026; month-end prices for November were final
+by then. Full register: `docs/source-register.md`.
+
+**Corrections to what I remembered about Project 2.** Before building, the repositories were read
+and compared with my recollection. Two details were wrong and are corrected here: Project 2's
+decision date was October 30, 2026 (March 31, 2026 was a lab date), and its universe had six
+assets (BIL, IEF, AGG, LQD, ACWI, JOBY), not four.
+
+## 2. What was reused
+
+| Component | From | Verified by |
+|---|---|---|
+| `joby/model.py` | Project 1, commit `f0781f7` | Reproduces base $0.3351, upside $3.82, downside -$5.60 on the Project 1 input file |
+| `p2/` | Project 2, tag `project2-submission` (commit `6a120b6`) | Reproduces BIL 85% / ACWI 15% and JOBY trailing mean 22.68% on the Project 2 frozen data |
+
+Changes to reused code are listed in the README. Everything in `src/`, `app.py`, `analysis.py`,
+`locked_test.py`, `tests/` and the two new tools is new.
+
+## 3. Tests executed
+
+Command: `python tools/run_validation.py` (which runs `python -m unittest discover -s tests`).
+Run of 2026-12-10T19:32:02Z, Python 3.13.15, Windows 11.
+
+| Check | Result | Evidence file |
+|---|---|---|
+| Unit and integration tests | **81 run, 0 failed** | `outputs/validation/test_output.txt` |
+| Regression: Project 1 and Project 2 results on their original data | **Pass** | `outputs/validation/validation_summary.json` |
+| Cross-component tests | **12 of 12 behave as specified** | `outputs/validation/cross_component.md` |
+| Robustness grid, 44 cells | Action unchanged in **100%** | `outputs/scenarios/robustness.json` |
+| Clean-copy run: copy the folder, delete caches, run tests, `analysis.py`, start the app, load all 7 pages | **Pass** (81 tests OK; 7 pages HTTP 200) | Done 2026-12-10 on the build machine. Not yet repeated from a fresh GitHub clone - PENDING after upload |
+
+What the tests cover, by file:
+
+- `tests/test_corporate.py` (15): Project 1 regression ($0.34, upside, downside, WACC); the
+  one-quarter stub; the balance sheet balances in every period; revenue lines reconcile and eVTOL
+  revenue is zero; cash ties to its components; runway by hand; modelled Q4 cash use against
+  guidance; scenario order and the zero floor; dilution not double counted; bad inputs refused.
+- `tests/test_portfolio.py` (9): Project 2 regression (BIL 85% / ACWI 15%, JOBY mean 22.68%);
+  weights and dollars sum; payout coverage; infeasible mandate reported, not relaxed; the return
+  objective is the binding constraint; satellite funding; bear loss of a cap-sized position.
+- `tests/test_integration.py` (20): forward return against a known answer; it is not the average
+  of scenario returns; price equal to value earns the cost of equity; the optimizer received the
+  forward return; the gate sets the cap; the risk-free rate comes from the curve; a corporate
+  change reaches the portfolio input; unknown controls refused; the cross-component cases.
+- `tests/test_ai_validation.py` (26): every guard, the fail-closed rule, the request shape in the
+  RCAC guide, retry on a null reply, HTTP 401, a missing key, the manual protocol. All replies
+  are labelled synthetic fixtures. No model is called.
+- `tests/test_decision_engine.py` (11): the action rules; the four allowed system-use words; the
+  recommendation file must match the engine or give a reason.
+
+Two tests failed on first run and were fixed before the result above: a test attribute named
+`run` hid `unittest`'s own `run` method, and two AI-guard fixtures used source ids that did not
+exist. Both were faults in the tests, not in the system.
+
+## 4. Cross-component tests (base requirement 5)
+
+Generated by `python tools/run_validation.py` on 2026-12-10T19:32:02+00:00 (Python 3.13.15). Evidence gate held closed (UNVERIFIED) so the tests do not depend on an AI run. Source file: `outputs/validation/cross_component.md`.
+
+| ID | Purpose | Inputs | Expected | Actual | Result | Financial interpretation |
+|---|---|---|---|---|---|---|
+| X1a | Contradiction: the portfolio side likes JOBY on its trailing mean; the corporate side says the price is above the bull value. | Trailing 36-month mean 12.33%; price $4.02; bull value $3.37; 8% JOBY on the policy core | The mandate checker passes the 8% position on the trailing mean; the integrated system must not fund it. | Trailing mean: 8% position PASS - every checkable rule (net 11.41%). Forward return -35.62%: same position FAIL - R1 (net 7.58%, 95% loss 10.79%). Cap passed 0%; action DEFER INVESTMENT PENDING MILESTONES at 0%. | PASS | The rule checker alone would let $8M into JOBY. The corporate input turns the same position into a mandate failure and the gate sets the cap to 0%. |
+| X1b | Contradiction in history: did Project 2's process ever buy JOBY on the trailing mean, and what does the gate do there? | Walk-forward 2012-01 to 2026-11, December rebalances; gate = no FAA type certificate at any date, so cap 0% | The December 2024 purchase is blocked; if no other mix passes, the system reports a STOP instead of inventing one. | As run: JOBY held at ['2024-12'] ($5.0M). Gated: no feasible mix at 2024-12 -> STOP, benchmark held; 2025 return 14.3% as run vs 16.3% gated; holdout 6.28% vs 6.41% a year. | PASS | In December 2024 the optimizer needed JOBY's trailing mean to meet the 6.5% objective at all. Without it the honest answer was 'no feasible portfolio'. |
+| X2a | Shared input failure: risk-free rate in the valuation differs from the Treasury curve the portfolio uses. | Corporate risk-free set to 4.20% (Project 1's value); curve says 4.94% | Run stops with a mismatch message. | Run stopped: Risk-free rate mismatch: corporate file has 0.042, Treasury curve gives 0.0494 (2026-11-27). Re-freeze the corporate input. | PASS | A 74 bp gap in the discount rate would move every scenario value; the two components may not use different rates silently. |
+| X2b | Shared input failure: stale Treasury curve. | Curve truncated at 2026-10-30 for a 2026-11-30 decision | Run stops: stale. | Run stopped: Shared input stale: latest Treasury observation 2026-10-30 is 31 days before the decision date (limit 7). | PASS | A month-old yield is not 'known at the decision date'. |
+| X2c | Shared input failure: Treasury curve missing. | curve = None | Run stops: missing. | Run stopped: Shared input missing: no Treasury curve, so the corporate discount rate cannot be set. | PASS | No discount rate, no valuation, no forward return - the system does not fall back to a default. |
+| X3a | Interface: decision dates must agree across components. | Corporate valuation date 2026-09-01, mandate 2026-11-30 | Run stops: dates disagree. | Run stopped: Decision dates disagree across components: {'corporate valuation_date': '2026-09-01', 'mandate decision_as_of': '2026-11-30', 'integration decision_date': '2026-11-30'} | PASS | Prevents Project 1's September valuation being paired with November prices. |
+| X3b | Interface: stale financial statements. | Balance sheet dated 2026-06-30 (153 days old) | Run stops: stale. | Run stopped: Corporate balance sheet is 153 days old on the decision date (limit 135): stale. | PASS | Cash burned since June would be missed. |
+| X4 | Interface: the valuation price must be the price series the optimizer uses. | Valuation price $6.69 vs month-end $4.02 | Run stops: price mismatch. | Run stopped: Price mismatch: valuation uses $6.69, portfolio data has $4.02 for 2026-11. | PASS | A forward return computed against the wrong price would be passed to the optimizer as if it were current. |
+| X5 | Invalid scenario probabilities. | bear 60% / base 60% / bull 20% | Run stops. | Run stopped: Scenario probabilities must sum to 100% (they sum to 140.00%) | PASS | An expected value built on probabilities that sum to 140% is not an expected value. |
+| X6 | Unsupported AI evidence (synthetic test input, not a model reply): a fabricated quote says the type certificate was issued. | One item, quote not in the source, even with a human 'approve' recorded | Guard rejects it; the gate stays closed; cap stays 0%. | Item REJECT by ['G5 evidence']; evidence state UNVERIFIED; E1 FAIL; cap 0% | PASS | A hallucinated milestone cannot reach the eligibility test, with or without a careless approval. |
+| X7 | Corporate downside reaches the action: runway below 12 months. | A further $600M committed use of cash (hypothetical) | Action changes from DEFER to EXCLUDE. | Runway 10.3 months; action EXCLUDE JOBY | PASS | The liquidity trigger from Project 1 is live in the integrated decision. |
+| X8 | Infeasible mandate. | ACWI expected return 12 points lower | Reported as NO FEASIBLE MIX; no constraint relaxed. | feasible=False; verdict NO FEASIBLE MIX; best return inside the hard rules 4.81% | PASS | The system says the mandate cannot be met rather than manufacturing a compliant portfolio. |
+
+**Reading X1.** I expected the contradiction to be "the optimizer buys JOBY on its trailing mean."
+The run showed that is false today: the optimizer minimises volatility and holds 0% JOBY with
+either return. The contradiction is real but sits elsewhere. X1a shows the mandate rule checker
+passing an 8% position on the trailing mean and failing it on the forward return. X1b shows the
+one historical rebalance (December 2024) where Project 2's process did buy JOBY and the gate
+would have stopped it. I kept the result I did not expect and rewrote the test to match what the
+system does.
+
+## 5. Limitations of the validation
+
+- The regression proves the engines are unchanged. It does not prove the engines are right.
+- The replay has one changed rebalance. It is an illustration, not a performance claim.
+- Scenario probabilities cannot be validated against history. They are tested by range.
+- Risk numbers are parametric. No historical drawdown is claimed for the forward portfolios.
+- The clean-run check has not been done on a second computer.
+
+## 6. AI use
+
+### 6.1 AI used to build the system
+
+| Tool | Model / version | Date | Used for |
+|---|---|---|---|
+| Claude Code desktop app (Anthropic) | Claude Fable 5.2 | Dec. 10, 2026 | Reading my Project 1, Project 2 and lab repositories; reading the Q3 10-Q and 8-K; writing `src/`, `app.py`, tests and tools; drafting every document and script in `docs/` |
+| Earlier projects | See each repository's own validation record | Sept.-Nov. 2026 | Project 1 and Project 2 code that is reused here |
+
+Material uses and what happened to them:
+
+| # | AI output | Check | Disposition |
+|---|---|---|---|
+| 1 | Claude's first integration design assumed the optimizer would buy JOBY on the trailing mean | Ran it: JOBY weight 0% on both returns | **Corrected.** Tests X1a and X1b replaced the assumed contradiction; the memo says so |
+| 2 | Claude proposed Streamlit | Installed and imported on my machine: compiled packages are blocked by Windows Application Control | **Rejected.** Standard-library web app, as in Project 2 |
+| 3 | Updated corporate inputs from the Q3 10-Q | Balance sheet identity, revenue lines sum to total, Q4 cash use against management guidance (model $227.6M vs $191.6-221.6M implied; inside the $25M tolerance, at the high end) | **Accepted**, with the high-side burn disclosed |
+| 4 | The forward-return formula | Hand calculation in `tests/test_integration.py` | **Accepted** |
+| 5 | First version of the gate required my approval to count reported cash | Reported cash is a balance sheet fact, not a judgment call | **Modified**: approval is required only to open the certificate and paid-service gates |
+| 6 | Recommendation text | Compared with the engine output by `tests/test_decision_engine.py` | Draft. **PENDING my confirmation** |
+| 7 | TOBEY: add any output of Claude that you checked, changed or rejected yourself while reviewing this package | | |
+
+Corrections carried from earlier projects, still in force: Project 1's convergence design correction moved
+the base value from -$1.21 to $0.34 (recorded in that project's validation file); Project 2
+rejected an AI-built optimizer run that put 20% in JOBY against the 8% issuer limit.
+
+### 6.2 The AI component inside the system (base requirement 3)
+
+| | |
+|---|---|
+| File and function | `src/ai_evidence.py :: classify_disclosures` |
+| Route | Purdue GenAI Studio API, `POST https://genai.rcac.purdue.edu/api/chat/completions`, bearer key from `GENAI_API_KEY` (RCAC guide, read Dec. 10, 2026). Manual protocol if the API fails |
+| Task | Classify 14 verbatim passages from the Q3 2026 10-Q and the Nov. 4, 2026 release: completed milestone, projected milestone, demonstration activity, paid eVTOL service, legacy Blade revenue, available liquidity, conditional financing, guidance, committed use of cash |
+| Why code cannot do it | The distinction is in the language. "More than 80% complete in the fourth stage" and "issued" both contain certification words. "Flying 44,000+ passengers" is Blade helicopters, not eVTOL service. Keyword rules misread these |
+| Why it is load-bearing | The validated, approved result sets the evidence state. The evidence state selects the probability set used in the valuation and decides whether eligibility test E1 can pass. A different state changes the forward return and can change the issuer cap |
+| What the model never does | Supply a number, a probability, a valuation, a weight or a recommendation. Fields with those names are rejected (guard G8) |
+| Prompt | `SYSTEM_PROMPT` and `build_prompt` in `src/ai_evidence.py`, version `2026-12-10.v1`. Print it with `python tools/ai_evidence_run.py --show-prompt` |
+| Record kept | Prompt, raw reply, model id, every guard result: `data/evidence/runs/` |
+
+Guards (`src/ai_validation.py`):
+
+| Guard | Checks | On failure |
+|---|---|---|
+| G1 schema | Valid JSON; every required field; right types | Reject |
+| G2 allowed values | Classification, topic, uncertainty from fixed lists | Reject |
+| G3 source | `source_id` exists in the packet | Reject |
+| G4 date | Source date matches the packet and is not after the cutoff | Reject |
+| G5 verbatim quote | The quote appears word for word in the cited passage | Reject |
+| G6 numbers | Every number in the claim appears in the passage | Reject |
+| G7 meaning | A "completed" label on forward-looking words; Blade revenue labelled as eVTOL service; "certificate issued" without those words in the quote; conditional money labelled as cash | Reject or send to human review |
+| G8 scope and injection | Probabilities, valuations, weights or instructions in the reply | Reject |
+| G9 contradiction | The same passage labelled both completed and projected | Human review |
+| G10 coverage | The run must cover certification, commercial service and liquidity | Run not usable |
+
+If the reply is missing, malformed or fails G10, the evidence state is UNVERIFIED and every gate
+stays closed. A gate opens only on an accepted item that I have approved in the app.
+
+Guard behaviour was tested with labelled synthetic replies before any real run (cross-component
+test X6 and `tests/test_ai_validation.py`). Example: a synthetic item that quotes the real
+"five stages" passage and labels it "type certificate issued" is rejected by G7 because the quote
+does not say the certificate was issued. Synthetic replies are never written to the run log.
+
+### 6.3 The real run - PENDING
+
+No reply from a Purdue GenAI Studio model has been recorded. `GENAI_API_KEY` was not set on the
+build machine, and Claude does not handle my credentials. To complete:
+
+1. Add the key to `.env`. Run `python tools/ai_evidence_run.py --api` (or page 6 of the app).
+   If the API fails, follow the manual protocol in the README.
+2. Fill in this table from the run record.
+
+| Field | Value |
+|---|---|
+| Run id | PENDING |
+| Route (api / manual) | PENDING |
+| Model id | PENDING |
+| Date and time (UTC) | PENDING |
+| Items returned / accepted / sent to review / rejected | PENDING |
+| Run valid (G10) | PENDING |
+| Evidence state after my review | PENDING |
+
+### 6.4 The challenged or corrected case - PENDING
+
+This must come from the real run. After reviewing every flagged and rejected item on page 6:
+
+| Field | Value |
+|---|---|
+| Item and passage id | PENDING |
+| What the model said | PENDING (copy from the run record) |
+| Which guard fired, or what I noticed that the guards did not | PENDING |
+| What I checked in the filing | PENDING |
+| My decision (approve / modify / reject) and reason | PENDING |
+| Effect on the evidence state and the decision | PENDING |
+
+If the model makes no error, the record should say so and describe the closest call instead. A
+case must not be invented.
+
+## 7. Locked Changed-Input Record (base requirement 4) - PENDING
+
+Record: [`docs/locked-changed-input.md`](locked-changed-input.md). Experiment LCI-01 changes
+`base_delay_years` from 0 to 1 (base-case certification and first paid service one year later).
+
+| Field | Value |
+|---|---|
+| Input, old and new value, units | `base_delay_years`: 0 -> 1, whole years |
+| Human-authored AI-off prediction | PENDING - I write Part A myself with AI closed |
+| Immutable commit of the prediction | PENDING - `locked_test.py` prints and stores the commit id |
+| Run | PENDING - the script refuses to run before the commit is on GitHub. It has not been run, by Claude or by me |
+| Expected and actual direction, decision effect, failure diagnosis | PENDING - Part B |
+
+Claude chose the input and wrote the baseline column. Claude did not run the changed input and did
+not see or state its result.
+
+## 8. How the pieces of evidence fit the system-use decision
+
+| Criterion | Status on Dec. 10, 2026 |
+|---|---|
+| U1 Reused engines reproduce Projects 1 and 2 | Met |
+| U2 All tests pass | Met |
+| U3 Cross-component tests behave as specified | Met |
+| U4 Action unchanged across the probability and horizon grid | Met (100% of 44 cells) |
+| U5 A real AI run is recorded and passes the guards | Not met - PENDING |
+| U6 My review of flagged AI items is complete | Not met - PENDING |
+| U7 Locked Changed-Input Record complete | Not met - PENDING |
+
+With U5 to U7 open the system-use recommendation is REVISE. The rule is in
+`src/decision_engine.py :: system_use` and is shown on page 1 of the app.

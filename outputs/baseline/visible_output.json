@@ -1,0 +1,2465 @@
+{
+ "generated_by": "python analysis.py",
+ "python": "3.13.15",
+ "result": {
+  "decision_date": "2026-11-30",
+  "information_cutoff": "2026-11-30",
+  "balance_sheet_date": "2026-09-30",
+  "controls": {
+   "probabilities": null,
+   "horizon_years": null,
+   "base_delay_years": 0,
+   "fleet_multiplier": 1.0,
+   "fare_multiplier": 1.0,
+   "beta": null,
+   "equity_risk_premium": null,
+   "use_forward_return": true,
+   "evidence_state_override": null,
+   "issuer_limit": null,
+   "cpi_pct": null,
+   "window_months": null,
+   "acwi_shift_pts": 0.0
+  },
+  "controls_changed": {},
+  "hypothetical_evidence": false,
+  "interfaces": {
+   "risk_free": {
+    "risk_free_rate": 0.049400000000000006,
+    "observation_date": "2026-11-27",
+    "age_days": 3,
+    "y10_pct": 4.94,
+    "y3m_pct": 4.35
+   },
+   "price": {
+    "valuation_price": 4.02,
+    "portfolio_price": 4.02,
+    "month": "2026-11"
+   },
+   "dates": {
+    "decision_date": "2026-11-30",
+    "balance_sheet_age_days": 61
+   },
+   "return_convention": "annual arithmetic expected return, decimal; forward = annualised expected terminal value"
+  },
+  "corporate": {
+   "price": 4.02,
+   "cost_of_equity": 0.13940000000000002,
+   "wacc": 0.13263415312001214,
+   "scenarios": {
+    "bear": {
+     "label": "Bear: certification and paid launch delayed 2 years",
+     "model_value_per_share": -5.653261079647584,
+     "value_per_share": 0.0,
+     "enterprise_value": -7553.3031591303725,
+     "equity_value": -6088.326159130373,
+     "diluted_shares": 1076.95825,
+     "wacc": 0.13263415312001214,
+     "cost_of_equity": 0.13940000000000002,
+     "revenue_2030": 281.33050000000003,
+     "evtol_revenue_2030": 94.2305,
+     "services_revenue_2030": 187.1,
+     "ebit_2030": -1108.80195,
+     "first_positive_fcff_year": null,
+     "external_equity_needed": 13285.783773549685,
+     "ending_shares": 4688.777077559891,
+     "share_count_growth": 3.6120226028887625,
+     "pv_explicit_fcff": -7497.379051569979,
+     "pv_terminal_value": -696.1550844984558,
+     "bridge": {
+      "enterprise_value": -7553.3031591303725,
+      "plus_cash_and_short_term_investments": 2197.866,
+      "less_convertible_notes_principal": -690.0,
+      "less_mortgage_loan": -30.75,
+      "less_warrants_fair_value": -12.139,
+      "less_blade_ebitda_earnout": -0.0,
+      "equity_value": -6088.326159130373,
+      "value_per_share": -5.653261079647584,
+      "convertible_treatment": "debt at principal"
+     },
+     "rows": [
+      {
+       "label": "2026 Q4",
+       "revenue": 19.525999999999996,
+       "evtol_revenue": 0.0,
+       "services_revenue": 19.525999999999996,
+       "ebit": -283.065,
+       "fcff": -299.68925,
+       "capex": 28.700999999999993,
+       "equity_raise": 0.0,
+       "cash": 1915.5928075,
+       "shares_outstanding": 1016.642259
+      },
+      {
+       "label": "FY2027",
+       "revenue": 148.5,
+       "evtol_revenue": 0.0,
+       "services_revenue": 148.5,
+       "ebit": -1137.875,
+       "fcff": -1389.76295,
+       "capex": 300.0,
+       "equity_raise": 0.0,
+       "cash": 585.6145257624999,
+       "shares_outstanding": 1016.642259
+      },
+      {
+       "label": "FY2028",
+       "revenue": 160.4,
+       "evtol_revenue": 0.0,
+       "services_revenue": 160.4,
+       "ebit": -1134.9,
+       "fcff": -1334.1895200000001,
+       "capex": 300.0,
+       "equity_raise": 1235.3395658358127,
+       "cash": 500.0,
+       "shares_outstanding": 1358.0849250684944
+      },
+      {
+       "label": "FY2029",
+       "revenue": 185.80767999999998,
+       "evtol_revenue": 12.60768,
+       "services_revenue": 173.2,
+       "ebit": -1134.221536,
+       "fcff": -1294.447536,
+       "capex": 300.0,
+       "equity_raise": 1284.208616,
+       "cash": 499.9999999999999,
+       "shares_outstanding": 1713.0347912929278
+      },
+      {
+       "label": "FY2030",
+       "revenue": 281.33050000000003,
+       "evtol_revenue": 94.2305,
+       "services_revenue": 187.1,
+       "ebit": -1108.80195,
+       "fcff": -1320.7425838000001,
+       "capex": 380.0,
+       "equity_raise": 1310.5036638000001,
+       "cash": 499.9999999999999,
+       "shares_outstanding": 2075.252498258102
+      },
+      {
+       "label": "FY2031",
+       "revenue": 588.344,
+       "evtol_revenue": 386.344,
+       "services_revenue": 202.0,
+       "ebit": -988.5967999999999,
+       "fcff": -1249.6790692399998,
+       "capex": 460.0,
+       "equity_raise": 1239.44014924,
+       "cash": 500.0,
+       "shares_outstanding": 2417.8285483520767
+      },
+      {
+       "label": "FY2032",
+       "revenue": 882.5160000000001,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": -998.0948000000001,
+       "fcff": -1130.4722000000002,
+       "capex": 381.08352460800006,
+       "equity_raise": 1120.2332800000001,
+       "cash": 500.0,
+       "shares_outstanding": 2727.4563206019384
+      },
+      {
+       "label": "FY2033",
+       "revenue": 1235.5224,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": -970.56816,
+       "fcff": -1129.42104,
+       "capex": 428.15104460800006,
+       "equity_raise": 1119.18212,
+       "cash": 500.0,
+       "shares_outstanding": 3036.7935566439505
+      },
+      {
+       "label": "FY2034",
+       "revenue": 1606.1791200000002,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": -905.7449999999999,
+       "fcff": -1072.5405240000002,
+       "capex": 463.45168460800016,
+       "equity_raise": 1062.301604,
+       "cash": 500.0,
+       "shares_outstanding": 3330.409257030905
+      },
+      {
+       "label": "FY2035",
+       "revenue": 1959.5385264000001,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": -811.8056378399999,
+       "fcff": -970.8173707199999,
+       "capex": 486.18529676800006,
+       "equity_raise": 960.5784507199999,
+       "cash": 500.0,
+       "shares_outstanding": 3595.9091052122203
+      },
+      {
+       "label": "FY2036",
+       "revenue": 2273.064690624,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": -765.9848681184,
+       "fcff": -907.0716420191998,
+       "capex": 498.52075240959994,
+       "equity_raise": 896.8327220191998,
+       "cash": 499.99999999999994,
+       "shares_outstanding": 3843.789901790219
+      },
+      {
+       "label": "FY2037",
+       "revenue": 2545.83245349888,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": -724.709615855808,
+       "fcff": -847.4551091495041,
+       "capex": 507.29948500787214,
+       "equity_raise": 837.2161891495041,
+       "cash": 499.99999999999994,
+       "shares_outstanding": 4075.1929391449744
+      },
+      {
+       "label": "FY2038",
+       "revenue": 2774.9573743137794,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": -690.6625596499555,
+       "fcff": -793.7687740166601,
+       "capex": 511.66376921387024,
+       "equity_raise": 783.5298540166602,
+       "cash": 500.0,
+       "shares_outstanding": 4291.757299016909
+      },
+      {
+       "label": "FY2039",
+       "revenue": 2941.454816772606,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": -669.5826740070842,
+       "fcff": -744.5065231135561,
+       "capex": 504.9427715366332,
+       "equity_raise": 734.2676031135561,
+       "cash": 499.99999999999994,
+       "shares_outstanding": 4494.70577970059
+      },
+      {
+       "label": "FY2040",
+       "revenue": 3059.1130094435107,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": -659.442688953045,
+       "fcff": -712.388875654952,
+       "capex": 498.72686701817037,
+       "equity_raise": 702.1499556549521,
+       "cash": 500.0,
+       "shares_outstanding": 4688.777077559891
+      }
+     ]
+    },
+    "base": {
+     "label": "Base: paid eVTOL service from 2027, 320 aircraft in average service by 2031",
+     "model_value_per_share": 0.11510231639672999,
+     "value_per_share": 0.11510231639672999,
+     "enterprise_value": -1341.0166107624314,
+     "equity_value": 123.96038923756863,
+     "diluted_shares": 1076.95825,
+     "wacc": 0.13263415312001214,
+     "cost_of_equity": 0.13940000000000002,
+     "revenue_2030": 1156.328,
+     "evtol_revenue_2030": 969.2280000000001,
+     "services_revenue_2030": 187.1,
+     "ebit_2030": -725.5337999999999,
+     "first_positive_fcff_year": 2035,
+     "external_equity_needed": 5141.509876491813,
+     "ending_shares": 2437.733988268052,
+     "share_count_growth": 1.3978287019721973,
+     "pv_explicit_fcff": -3451.5405124292856,
+     "pv_terminal_value": 2110.5239016668543,
+     "bridge": {
+      "enterprise_value": -1341.0166107624314,
+      "plus_cash_and_short_term_investments": 2197.866,
+      "less_convertible_notes_principal": -690.0,
+      "less_mortgage_loan": -30.75,
+      "less_warrants_fair_value": -12.139,
+      "less_blade_ebitda_earnout": -0.0,
+      "equity_value": 123.96038923756863,
+      "value_per_share": 0.11510231639672999,
+      "convertible_treatment": "debt at principal"
+     },
+     "rows": [
+      {
+       "label": "2026 Q4",
+       "revenue": 19.525999999999996,
+       "evtol_revenue": 0.0,
+       "services_revenue": 19.525999999999996,
+       "ebit": -283.065,
+       "fcff": -299.68925,
+       "capex": 28.700999999999993,
+       "equity_raise": 0.0,
+       "cash": 1915.5928075,
+       "shares_outstanding": 1016.642259
+      },
+      {
+       "label": "FY2027",
+       "revenue": 160.5,
+       "evtol_revenue": 12.0,
+       "services_revenue": 148.5,
+       "ebit": -1140.275,
+       "fcff": -1392.76295,
+       "capex": 300.0,
+       "equity_raise": 0.0,
+       "cash": 582.6145257624999,
+       "shares_outstanding": 1016.642259
+      },
+      {
+       "label": "FY2028",
+       "revenue": 250.0875,
+       "evtol_revenue": 89.6875,
+       "services_revenue": 160.4,
+       "ebit": -1115.93125,
+       "fcff": -1399.105145,
+       "capex": 380.0,
+       "equity_raise": 1303.3601908358128,
+       "cash": 500.0000000000001,
+       "shares_outstanding": 1376.8855400491466
+      },
+      {
+       "label": "FY2029",
+       "revenue": 540.924,
+       "evtol_revenue": 367.724,
+       "services_revenue": 173.2,
+       "ebit": -1001.3828,
+       "fcff": -1318.880241,
+       "capex": 460.0,
+       "equity_raise": 1308.6413209999998,
+       "cash": 500.0,
+       "shares_outstanding": 1738.5885032885053
+      },
+      {
+       "label": "FY2030",
+       "revenue": 1156.328,
+       "evtol_revenue": 969.2280000000001,
+       "services_revenue": 187.1,
+       "ebit": -725.5337999999999,
+       "fcff": -1058.6684928,
+       "capex": 520.0,
+       "equity_raise": 1048.4295728,
+       "cash": 500.0,
+       "shares_outstanding": 2028.3700325311809
+      },
+      {
+       "label": "FY2031",
+       "revenue": 1968.144,
+       "evtol_revenue": 1766.144,
+       "services_revenue": 202.0,
+       "ebit": -344.7352000000001,
+       "fcff": -667.2175942399999,
+       "capex": 560.0,
+       "equity_raise": 656.97867424,
+       "cash": 500.0,
+       "shares_outstanding": 2209.956177981706
+      },
+      {
+       "label": "FY2032",
+       "revenue": 2952.216,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": -89.55550000000017,
+       "fcff": -532.3879000000002,
+       "capex": 728.115524608,
+       "equity_raise": 522.1489800000002,
+       "cash": 500.0,
+       "shares_outstanding": 2354.275962392983
+      },
+      {
+       "label": "FY2033",
+       "revenue": 4133.1024,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": 232.48451999999952,
+       "fcff": -310.0736169600003,
+       "capex": 885.567044608,
+       "equity_raise": 300.3261651200004,
+       "cash": 500.0,
+       "shares_outstanding": 2437.2848526970183
+      },
+      {
+       "label": "FY2034",
+       "revenue": 5373.03312,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": 574.1558820000001,
+       "fcff": -11.37242433599991,
+       "capex": 1003.655684608,
+       "equity_raise": 1.624972496000055,
+       "cash": 500.0,
+       "shares_outstanding": 2437.733988268052
+      },
+      {
+       "label": "FY2035",
+       "revenue": 6555.1004064,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": 892.8174369600002,
+       "fcff": 318.03192110592056,
+       "capex": 1079.704768768,
+       "equity_raise": 0.0,
+       "cash": 827.7793729459204,
+       "shares_outstanding": 2437.733988268052
+      },
+      {
+       "label": "FY2036",
+       "revenue": 7603.916471424,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": 1216.8703584575997,
+       "fcff": 686.4933519908351,
+       "capex": 1120.9696631296,
+       "equity_raise": 0.0,
+       "cash": 1534.9417854833139,
+       "shares_outstanding": 2437.733988268052
+      },
+      {
+       "label": "FY2037",
+       "revenue": 8516.38644799488,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": 1501.524308483712,
+       "fcff": 1018.8396522195975,
+       "capex": 1150.3365129502724,
+       "equity_raise": 0.0,
+       "cash": 2598.013149835215,
+       "shares_outstanding": 2437.733988268052
+      },
+      {
+       "label": "FY2038",
+       "revenue": 9282.861228314421,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": 1740.9695383472435,
+       "fcff": 1312.4893493627824,
+       "capex": 1164.936032575407,
+       "equity_raise": 0.0,
+       "cash": 3990.155749190507,
+       "shares_outstanding": 2437.733988268052
+      },
+      {
+       "label": "FY2039",
+       "revenue": 9839.832902013288,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": 1898.2828439443522,
+       "fcff": 1556.5280142705335,
+       "capex": 1142.4527723527003,
+       "equity_raise": 0.0,
+       "cash": 5672.723204864069,
+       "shares_outstanding": 2437.733988268052
+      },
+      {
+       "label": "FY2040",
+       "revenue": 10233.42621809382,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": 1999.2234313961249,
+       "fcff": 1507.7379290917777,
+       "capex": 1121.6591632012762,
+       "equity_raise": 0.0,
+       "cash": 7233.857220539728,
+       "shares_outstanding": 2437.733988268052
+      }
+     ]
+    },
+    "bull": {
+     "label": "Bull: +40% fleet and +10% utilization",
+     "model_value_per_share": 3.3662393246031352,
+     "value_per_share": 3.3662393246031352,
+     "enterprise_value": 2160.3222121057743,
+     "equity_value": 3625.299212105774,
+     "diluted_shares": 1076.95825,
+     "wacc": 0.13263415312001214,
+     "cost_of_equity": 0.13940000000000002,
+     "revenue_2030": 1679.7111200000004,
+     "evtol_revenue_2030": 1492.6111200000005,
+     "services_revenue_2030": 187.1,
+     "ebit_2030": -516.1805519999998,
+     "first_positive_fcff_year": 2033,
+     "external_equity_needed": 3805.1452856518126,
+     "ending_shares": 2068.3684297163663,
+     "share_count_growth": 1.0345095941131506,
+     "pv_explicit_fcff": -1368.0588243539808,
+     "pv_terminal_value": 3528.3810364597553,
+     "bridge": {
+      "enterprise_value": 2160.3222121057743,
+      "plus_cash_and_short_term_investments": 2197.866,
+      "less_convertible_notes_principal": -690.0,
+      "less_mortgage_loan": -30.75,
+      "less_warrants_fair_value": -12.139,
+      "less_blade_ebitda_earnout": -0.0,
+      "equity_value": 3625.299212105774,
+      "value_per_share": 3.3662393246031352,
+      "convertible_treatment": "debt at principal"
+     },
+     "rows": [
+      {
+       "label": "2026 Q4",
+       "revenue": 19.525999999999996,
+       "evtol_revenue": 0.0,
+       "services_revenue": 19.525999999999996,
+       "ebit": -283.065,
+       "fcff": -299.68925,
+       "capex": 28.700999999999993,
+       "equity_raise": 0.0,
+       "cash": 1915.5928075,
+       "shares_outstanding": 1016.642259
+      },
+      {
+       "label": "FY2027",
+       "revenue": 166.98,
+       "evtol_revenue": 18.479999999999997,
+       "services_revenue": 148.5,
+       "ebit": -1141.571,
+       "fcff": -1394.38295,
+       "capex": 300.0,
+       "equity_raise": 0.0,
+       "cash": 580.9945257625,
+       "shares_outstanding": 1016.642259
+      },
+      {
+       "label": "FY2028",
+       "revenue": 298.51875,
+       "evtol_revenue": 138.11875,
+       "services_revenue": 160.4,
+       "ebit": -1111.088125,
+       "fcff": -1396.3595825,
+       "capex": 380.0,
+       "equity_raise": 1302.2913283358125,
+       "cash": 500.0,
+       "shares_outstanding": 1376.590110944669
+      },
+      {
+       "label": "FY2029",
+       "revenue": 739.49496,
+       "evtol_revenue": 566.29496,
+       "services_revenue": 173.2,
+       "ebit": -941.811512,
+       "fcff": -1266.8159385,
+       "capex": 460.0,
+       "equity_raise": 1256.5770185,
+       "cash": 500.0,
+       "shares_outstanding": 1723.9027197064158
+      },
+      {
+       "label": "FY2030",
+       "revenue": 1679.7111200000004,
+       "evtol_revenue": 1492.6111200000005,
+       "services_revenue": 187.1,
+       "ebit": -516.1805519999998,
+       "fcff": -865.5558527999998,
+       "capex": 520.0,
+       "equity_raise": 855.3169327999998,
+       "cash": 500.0,
+       "shares_outstanding": 1960.3087265610316
+      },
+      {
+       "label": "FY2031",
+       "revenue": 2921.86176,
+       "evtol_revenue": 2719.86176,
+       "services_revenue": 202.0,
+       "ebit": 84.43779199999972,
+       "fcff": -263.6143482560002,
+       "capex": 560.0,
+       "equity_raise": 253.86689641600015,
+       "cash": 500.0,
+       "shares_outstanding": 2030.476470180711
+      },
+      {
+       "label": "FY2032",
+       "revenue": 4382.79264,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": 536.3217799999995,
+       "fcff": -146.84056144000039,
+       "capex": 918.859076608,
+       "equity_raise": 137.0931096000005,
+       "cash": 500.0,
+       "shares_outstanding": 2068.3684297163663
+      },
+      {
+       "label": "FY2033",
+       "revenue": 6135.909695999999,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": 1083.6776207999987,
+       "fcff": 242.75841980159893,
+       "capex": 1152.6080174079998,
+       "equity_raise": 0.0,
+       "cash": 752.5058716415988,
+       "shares_outstanding": 2068.3684297163663
+      },
+      {
+       "label": "FY2034",
+       "revenue": 7976.682604799998,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": 1648.161294479999,
+       "fcff": 740.7017433849592,
+       "capex": 1327.919723008,
+       "equity_raise": 0.0,
+       "cash": 1511.368562509656,
+       "shares_outstanding": 2068.3684297163663
+      },
+      {
+       "label": "FY2035",
+       "revenue": 9731.552777855997,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": 2099.2793889139193,
+       "fcff": 1208.8224003708517,
+       "capex": 1440.8204614143995,
+       "equity_raise": 0.0,
+       "cash": 2763.637215223329,
+       "shares_outstanding": 2068.3684297163663
+      },
+      {
+       "label": "FY2036",
+       "revenue": 11288.601222312956,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": 2483.4922689088507,
+       "fcff": 1663.612839995594,
+       "capex": 1502.0813838192637,
+       "equity_raise": 0.0,
+       "cash": 4469.536451847231,
+       "shares_outstanding": 2068.3684297163663
+      },
+      {
+       "label": "FY2037",
+       "revenue": 12643.233368990512,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": 2781.511341177913,
+       "fcff": 1523.5593707905825,
+       "capex": 1545.678740264059,
+       "equity_raise": 0.0,
+       "cash": 6087.271853956681,
+       "shares_outstanding": 2068.3684297163663
+      },
+      {
+       "label": "FY2038",
+       "revenue": 13781.124372199658,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": 3031.847361883926,
+       "fcff": 1792.1530435876682,
+       "capex": 1567.3528546108996,
+       "equity_raise": 0.0,
+       "cash": 8035.8279080595985,
+       "shares_outstanding": 2068.3684297163663
+      },
+      {
+       "label": "FY2039",
+       "revenue": 14607.991834531638,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": 3213.758203596961,
+       "fcff": 2070.365876684299,
+       "capex": 1533.9747185167648,
+       "equity_raise": 0.0,
+       "cash": 10314.428386298281,
+       "shares_outstanding": 2068.3684297163663
+      },
+      {
+       "label": "FY2040",
+       "revenue": 15192.311507912904,
+       "evtol_revenue": null,
+       "services_revenue": null,
+       "ebit": 3342.308531740839,
+       "fcff": 2277.2106311014686,
+       "capex": 1503.1049999230374,
+       "equity_raise": 0.0,
+       "cash": 12860.484391675283,
+       "shares_outstanding": 2068.3684297163663
+      }
+     ]
+    }
+   },
+   "probabilities": {
+    "bear": 0.35,
+    "base": 0.45,
+    "bull": 0.2
+   },
+   "probability_state": "PRE_CERT",
+   "forward": {
+    "price": 4.02,
+    "horizon_years": 3.0,
+    "cost_of_equity": 0.13940000000000002,
+    "scenarios": {
+     "bear": {
+      "value_per_share": 0.0,
+      "terminal_price": 0.0,
+      "cumulative_return": -1.0,
+      "annualised_return": -1.0,
+      "probability": 0.35
+     },
+     "base": {
+      "value_per_share": 0.11510231639672999,
+      "terminal_price": 0.17026003138608622,
+      "cumulative_return": -0.9576467583616701,
+      "annualised_return": -0.6514255490181962,
+      "probability": 0.45
+     },
+     "bull": {
+      "value_per_share": 3.3662393246031352,
+      "terminal_price": 4.979361241389318,
+      "cumulative_return": 0.2386470749724674,
+      "annualised_return": 0.07394620366267035,
+      "probability": 0.2
+     }
+    },
+    "expected_value_per_share_today": 0.7250439072991556,
+    "expected_terminal_price": 1.0724892624016025,
+    "expected_cumulative_return": -0.7332116262682581,
+    "expected_annual_return": -0.3562425027569791,
+    "probability_of_loss": 0.8,
+    "bear_cumulative_loss": 1.0,
+    "expected_loss_given_loss": 0.9761763015784394,
+    "breakeven_price_zero_return": 1.0724892624016025,
+    "breakeven_price_cost_of_equity": 0.7250439072991556
+   },
+   "liquidity": {
+    "cash_and_short_term_investments": 2197.866,
+    "committed_uses": {
+     "resonant_cash_consideration": 450.0
+    },
+    "committed_total": 450.0,
+    "conditional_sources": {
+     "toyota_second_tranche": 250.0,
+     "atm_remaining_capacity": 620.0
+    },
+    "conditional_counted": {},
+    "conditional_excluded_total": 870.0,
+    "available_liquidity": 1747.866,
+    "burn_reported_per_month": 64.459,
+    "burn_modelled_per_month": 111.081523478125,
+    "runway_months": {
+     "reported_burn_before_committed": 34.09711599621465,
+     "reported_burn": 27.115934159698412,
+     "modelled_burn_before_committed": 19.786062804880597,
+     "modelled_burn": 15.734984048397596
+    },
+    "binding_runway_months": 15.734984048397596,
+    "min_runway_months": 12,
+    "runway_ok": true,
+    "q3_cash_use_excl_financing": 193.377,
+    "q4_cash_use_implied_by_guidance": [
+     191.623,
+     221.623
+    ],
+    "q4_cash_use_modelled": 227.60819249999994,
+    "q4_model_within_guidance": true
+   },
+   "dilution": {
+    "issue_price": 3.618,
+    "minimum_liquidity": 500.0,
+    "scenarios": {
+     "bear": {
+      "external_equity_needed": 13285.783773549685,
+      "first_raise_period": "FY2028",
+      "new_shares": 3672.134818559891,
+      "share_count_growth": 3.6120226028887625,
+      "existing_holder_ownership_after": 0.21682460952677146
+     },
+     "base": {
+      "external_equity_needed": 5141.509876491813,
+      "first_raise_period": "FY2028",
+      "new_shares": 1421.0917292680522,
+      "share_count_growth": 1.3978287019721973,
+      "existing_holder_ownership_after": 0.4170439694785149
+     },
+     "bull": {
+      "external_equity_needed": 3805.1452856518126,
+      "first_raise_period": "FY2028",
+      "new_shares": 1051.7261707163664,
+      "share_count_growth": 1.0345095941131506,
+      "existing_holder_ownership_after": 0.4915189404333595
+     }
+    }
+   },
+   "revenue": {
+    "q3_2026_actual": {
+     "label": "Q3 2026",
+     "total": 55.089,
+     "blade_passenger": 53.225,
+     "other": 1.864,
+     "evtol_passenger": 0.0,
+     "blade_share": 0.9661638439615895,
+     "other_share": 0.03383615603841057,
+     "evtol_share": 0.0,
+     "reconciles": true
+    },
+    "ytd_actual": {
+     "label": "Nine months 2026",
+     "total": 117.974,
+     "blade_passenger": 111.153,
+     "other": 6.821,
+     "evtol_passenger": 0.0,
+     "blade_share": 0.9421821757336363,
+     "other_share": 0.05781782426636377,
+     "evtol_share": 0.0,
+     "reconciles": true
+    }
+   },
+   "beta": 1.8,
+   "equity_risk_premium": 0.05
+  },
+  "evidence_gate": {
+   "evidence_state": "UNVERIFIED",
+   "type_certificate_issued": false,
+   "paid_evtol_service": false,
+   "conditional_financing_usd_m": {},
+   "basis": [
+    "No valid AI evidence run: every gate stays closed and the state is UNVERIFIED."
+   ],
+   "pending_human_review": [],
+   "source": "none",
+   "run_id": null,
+   "run_mode": null,
+   "run_model": null
+  },
+  "eligibility": {
+   "tests": [
+    {
+     "id": "E1",
+     "test": "FAA type certificate issued (validated, human-approved evidence)",
+     "passed": false,
+     "evidence": "evidence state UNVERIFIED"
+    },
+    {
+     "id": "E2",
+     "test": "Price at or below 75% of base value",
+     "passed": false,
+     "evidence": "price $4.02 vs threshold $0.09 (base value $0.12)"
+    },
+    {
+     "id": "E3",
+     "test": "Liquidity runway at least 12 months, conditional financing excluded",
+     "passed": true,
+     "evidence": "15.7 months after committed uses"
+    },
+    {
+     "id": "E4",
+     "test": "Forward expected return at least the mandate objective",
+     "passed": false,
+     "evidence": "-35.6% a year vs 6.5%"
+    }
+   ],
+   "eligible": false,
+   "exclude_reasons": [],
+   "initiate_price_threshold": 0.0863267372975475
+  },
+  "shared": {
+   "joby_mu_historical": 0.12331560511822615,
+   "joby_vol_historical": 0.8006510048002351,
+   "joby_mu_forward": -0.3562425027569791,
+   "joby_mu_passed": -0.3562425027569791,
+   "mandate_issuer_cap": 0.08,
+   "issuer_cap_passed": 0.0,
+   "objective_return": 0.065
+  },
+  "portfolio": {
+   "comparison": {
+    "historical": {
+     "label": "Project 2 process, trailing-mean JOBY return",
+     "feasible": true,
+     "joby_mu_used": 0.12331560511822615,
+     "issuer_limit": 0.08,
+     "diagnosis": {
+      "mixes_tried": 53130,
+      "mixes_passing": 7855,
+      "max_net_return_within_hard_rules": 0.1620933888955545
+     },
+     "weights": {
+      "BIL": 0.8,
+      "ACWI": 0.2
+     },
+     "dollars_usd_m": {
+      "BIL": 80.0,
+      "ACWI": 20.0
+     },
+     "joby_weight": 0.0,
+     "joby_usd_m": 0.0,
+     "expected_return": 0.06799871538208718,
+     "net_return": 0.06763871538208718,
+     "volatility": 0.022119893178571562,
+     "sharpe": 1.1204354712225197,
+     "loss_95": -0.03125149110333696,
+     "reserve_weight": 0.8,
+     "payout_coverage_years": 26.666666666666668,
+     "joby_bear_loss_usd_m": 0.0,
+     "joby_bear_loss_share": 0.0,
+     "joby_bear_loss_payout_years": 0.0,
+     "rules": [
+      {
+       "id": "M1",
+       "rule": "Weights sum to 100%",
+       "measured": 1.0,
+       "limit": "= 100%",
+       "passed": true,
+       "kind": "hard"
+      },
+      {
+       "id": "M2",
+       "rule": "Long-only (lowest weight)",
+       "measured": 0.0,
+       "limit": ">= 0%",
+       "passed": true,
+       "kind": "hard"
+      },
+      {
+       "id": "M3",
+       "rule": "Reserve-eligible (BIL, IEF) >= 3.0%",
+       "measured": 0.8,
+       "limit": ">= 3.0%",
+       "passed": true,
+       "kind": "hard"
+      },
+      {
+       "id": "M4",
+       "rule": "Redeemable in 5 business days",
+       "measured": 1.0,
+       "limit": ">= 90%",
+       "passed": true,
+       "kind": "hard"
+      },
+      {
+       "id": "M5",
+       "rule": "Largest single company (Joby Aviation)",
+       "measured": 0.0,
+       "limit": "<= 8%",
+       "passed": true,
+       "kind": "hard"
+      },
+      {
+       "id": "O1",
+       "rule": "Expected return net of costs >= CPI + 4%",
+       "measured": 0.06763871538208718,
+       "limit": ">= 6.5%",
+       "passed": true,
+       "kind": "objective"
+      },
+      {
+       "id": "R1",
+       "rule": "One-year 95% loss (mu - 1.645 sigma)",
+       "measured": -0.03125149110333696,
+       "limit": "<= 10%",
+       "passed": true,
+       "kind": "risk"
+      },
+      {
+       "id": "G1",
+       "rule": "One-way turnover from current holdings",
+       "measured": 0.8,
+       "limit": "<= 25% without committee approval",
+       "passed": false,
+       "kind": "governance"
+      }
+     ],
+     "verdict": "PASS - every checkable rule (turnover needs committee approval)",
+     "passed": true
+    },
+    "integrated": {
+     "label": "Integrated: forward JOBY return and corporate gate",
+     "feasible": true,
+     "joby_mu_used": -0.3562425027569791,
+     "issuer_limit": 0.0,
+     "diagnosis": {
+      "mixes_tried": 53130,
+      "mixes_passing": 4121,
+      "max_net_return_within_hard_rules": 0.1620933888955545
+     },
+     "weights": {
+      "BIL": 0.8,
+      "ACWI": 0.2
+     },
+     "dollars_usd_m": {
+      "BIL": 80.0,
+      "ACWI": 20.0
+     },
+     "joby_weight": 0.0,
+     "joby_usd_m": 0.0,
+     "expected_return": 0.06799871538208718,
+     "net_return": 0.06763871538208718,
+     "volatility": 0.022119893178571562,
+     "sharpe": 1.1204354712225197,
+     "loss_95": -0.03125149110333696,
+     "reserve_weight": 0.8,
+     "payout_coverage_years": 26.666666666666668,
+     "joby_bear_loss_usd_m": 0.0,
+     "joby_bear_loss_share": 0.0,
+     "joby_bear_loss_payout_years": 0.0,
+     "rules": [
+      {
+       "id": "M1",
+       "rule": "Weights sum to 100%",
+       "measured": 1.0,
+       "limit": "= 100%",
+       "passed": true,
+       "kind": "hard"
+      },
+      {
+       "id": "M2",
+       "rule": "Long-only (lowest weight)",
+       "measured": 0.0,
+       "limit": ">= 0%",
+       "passed": true,
+       "kind": "hard"
+      },
+      {
+       "id": "M3",
+       "rule": "Reserve-eligible (BIL, IEF) >= 3.0%",
+       "measured": 0.8,
+       "limit": ">= 3.0%",
+       "passed": true,
+       "kind": "hard"
+      },
+      {
+       "id": "M4",
+       "rule": "Redeemable in 5 business days",
+       "measured": 1.0,
+       "limit": ">= 90%",
+       "passed": true,
+       "kind": "hard"
+      },
+      {
+       "id": "M5",
+       "rule": "Largest single company (Joby Aviation)",
+       "measured": 0.0,
+       "limit": "<= 0%",
+       "passed": true,
+       "kind": "hard"
+      },
+      {
+       "id": "O1",
+       "rule": "Expected return net of costs >= CPI + 4%",
+       "measured": 0.06763871538208718,
+       "limit": ">= 6.5%",
+       "passed": true,
+       "kind": "objective"
+      },
+      {
+       "id": "R1",
+       "rule": "One-year 95% loss (mu - 1.645 sigma)",
+       "measured": -0.03125149110333696,
+       "limit": "<= 10%",
+       "passed": true,
+       "kind": "risk"
+      },
+      {
+       "id": "G1",
+       "rule": "One-way turnover from current holdings",
+       "measured": 0.8,
+       "limit": "<= 25% without committee approval",
+       "passed": false,
+       "kind": "governance"
+      }
+     ],
+     "verdict": "PASS - every checkable rule (turnover needs committee approval)",
+     "passed": true
+    },
+    "ex_joby": {
+     "label": "JOBY excluded from the universe",
+     "feasible": true,
+     "joby_mu_used": null,
+     "issuer_limit": 0.08,
+     "diagnosis": {
+      "mixes_tried": 10626,
+      "mixes_passing": 4121,
+      "max_net_return_within_hard_rules": 0.1620933888955545
+     },
+     "weights": {
+      "BIL": 0.8,
+      "ACWI": 0.2
+     },
+     "dollars_usd_m": {
+      "BIL": 80.0,
+      "ACWI": 20.0
+     },
+     "joby_weight": 0.0,
+     "joby_usd_m": 0.0,
+     "expected_return": 0.06799871538208718,
+     "net_return": 0.06763871538208718,
+     "volatility": 0.022119893178571562,
+     "sharpe": 1.1204354712225197,
+     "loss_95": -0.03125149110333696,
+     "reserve_weight": 0.8,
+     "payout_coverage_years": 26.666666666666668,
+     "joby_bear_loss_usd_m": 0.0,
+     "joby_bear_loss_share": 0.0,
+     "joby_bear_loss_payout_years": 0.0,
+     "rules": [
+      {
+       "id": "M1",
+       "rule": "Weights sum to 100%",
+       "measured": 1.0,
+       "limit": "= 100%",
+       "passed": true,
+       "kind": "hard"
+      },
+      {
+       "id": "M2",
+       "rule": "Long-only (lowest weight)",
+       "measured": 0.0,
+       "limit": ">= 0%",
+       "passed": true,
+       "kind": "hard"
+      },
+      {
+       "id": "M3",
+       "rule": "Reserve-eligible (BIL, IEF) >= 3.0%",
+       "measured": 0.8,
+       "limit": ">= 3.0%",
+       "passed": true,
+       "kind": "hard"
+      },
+      {
+       "id": "M4",
+       "rule": "Redeemable in 5 business days",
+       "measured": 1.0,
+       "limit": ">= 90%",
+       "passed": true,
+       "kind": "hard"
+      },
+      {
+       "id": "M5",
+       "rule": "Largest single company (Joby Aviation)",
+       "measured": 0.0,
+       "limit": "<= 8%",
+       "passed": true,
+       "kind": "hard"
+      },
+      {
+       "id": "O1",
+       "rule": "Expected return net of costs >= CPI + 4%",
+       "measured": 0.06763871538208718,
+       "limit": ">= 6.5%",
+       "passed": true,
+       "kind": "objective"
+      },
+      {
+       "id": "R1",
+       "rule": "One-year 95% loss (mu - 1.645 sigma)",
+       "measured": -0.03125149110333696,
+       "limit": "<= 10%",
+       "passed": true,
+       "kind": "risk"
+      },
+      {
+       "id": "G1",
+       "rule": "One-way turnover from current holdings",
+       "measured": 0.8,
+       "limit": "<= 25% without committee approval",
+       "passed": false,
+       "kind": "governance"
+      }
+     ],
+     "verdict": "PASS - every checkable rule (turnover needs committee approval)",
+     "passed": true
+    },
+    "adverse": {
+     "label": "Integrated, adverse case (JOBY bear scenario)",
+     "feasible": true,
+     "joby_mu_used": -1.0,
+     "issuer_limit": 0.0,
+     "diagnosis": {
+      "mixes_tried": 53130,
+      "mixes_passing": 4121,
+      "max_net_return_within_hard_rules": 0.1620933888955545
+     },
+     "weights": {
+      "BIL": 0.8,
+      "ACWI": 0.2
+     },
+     "dollars_usd_m": {
+      "BIL": 80.0,
+      "ACWI": 20.0
+     },
+     "joby_weight": 0.0,
+     "joby_usd_m": 0.0,
+     "expected_return": 0.06799871538208718,
+     "net_return": 0.06763871538208718,
+     "volatility": 0.022119893178571562,
+     "sharpe": 1.1204354712225197,
+     "loss_95": -0.03125149110333696,
+     "reserve_weight": 0.8,
+     "payout_coverage_years": 26.666666666666668,
+     "joby_bear_loss_usd_m": 0.0,
+     "joby_bear_loss_share": 0.0,
+     "joby_bear_loss_payout_years": 0.0,
+     "rules": [
+      {
+       "id": "M1",
+       "rule": "Weights sum to 100%",
+       "measured": 1.0,
+       "limit": "= 100%",
+       "passed": true,
+       "kind": "hard"
+      },
+      {
+       "id": "M2",
+       "rule": "Long-only (lowest weight)",
+       "measured": 0.0,
+       "limit": ">= 0%",
+       "passed": true,
+       "kind": "hard"
+      },
+      {
+       "id": "M3",
+       "rule": "Reserve-eligible (BIL, IEF) >= 3.0%",
+       "measured": 0.8,
+       "limit": ">= 3.0%",
+       "passed": true,
+       "kind": "hard"
+      },
+      {
+       "id": "M4",
+       "rule": "Redeemable in 5 business days",
+       "measured": 1.0,
+       "limit": ">= 90%",
+       "passed": true,
+       "kind": "hard"
+      },
+      {
+       "id": "M5",
+       "rule": "Largest single company (Joby Aviation)",
+       "measured": 0.0,
+       "limit": "<= 0%",
+       "passed": true,
+       "kind": "hard"
+      },
+      {
+       "id": "O1",
+       "rule": "Expected return net of costs >= CPI + 4%",
+       "measured": 0.06763871538208718,
+       "limit": ">= 6.5%",
+       "passed": true,
+       "kind": "objective"
+      },
+      {
+       "id": "R1",
+       "rule": "One-year 95% loss (mu - 1.645 sigma)",
+       "measured": -0.03125149110333696,
+       "limit": "<= 10%",
+       "passed": true,
+       "kind": "risk"
+      },
+      {
+       "id": "G1",
+       "rule": "One-way turnover from current holdings",
+       "measured": 0.8,
+       "limit": "<= 25% without committee approval",
+       "passed": false,
+       "kind": "governance"
+      }
+     ],
+     "verdict": "PASS - every checkable rule (turnover needs committee approval)",
+     "passed": true
+    }
+   },
+   "satellite": {
+    "core": {
+     "ACWI": 0.575,
+     "AGG": 0.375,
+     "BIL": 0.05
+    },
+    "views": {
+     "historical": {
+      "joby_mu": 0.12331560511822615,
+      "rows": [
+       {
+        "weights": {
+         "BIL": 0.05,
+         "AGG": 0.375,
+         "ACWI": 0.575
+        },
+        "dollars_usd_m": {
+         "BIL": 5.0,
+         "AGG": 37.5,
+         "ACWI": 57.49999999999999
+        },
+        "joby_weight": 0.0,
+        "joby_usd_m": 0.0,
+        "expected_return": 0.11394264182911609,
+        "net_return": 0.1139201418291161,
+        "volatility": 0.0730387731731373,
+        "sharpe": 0.9729810112704691,
+        "loss_95": 0.006228640040694761,
+        "reserve_weight": 0.05,
+        "payout_coverage_years": 1.6666666666666667,
+        "joby_bear_loss_usd_m": 0.0,
+        "joby_bear_loss_share": 0.0,
+        "joby_bear_loss_payout_years": 0.0,
+        "rules": [
+         {
+          "id": "M1",
+          "rule": "Weights sum to 100%",
+          "measured": 1.0,
+          "limit": "= 100%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M2",
+          "rule": "Long-only (lowest weight)",
+          "measured": 0.0,
+          "limit": ">= 0%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M3",
+          "rule": "Reserve-eligible (BIL, IEF) >= 3.0%",
+          "measured": 0.05,
+          "limit": ">= 3.0%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M4",
+          "rule": "Redeemable in 5 business days",
+          "measured": 1.0,
+          "limit": ">= 90%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M5",
+          "rule": "Largest single company (Joby Aviation)",
+          "measured": 0.0,
+          "limit": "<= 8%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "O1",
+          "rule": "Expected return net of costs >= CPI + 4%",
+          "measured": 0.1139201418291161,
+          "limit": ">= 6.5%",
+          "passed": true,
+          "kind": "objective"
+         },
+         {
+          "id": "R1",
+          "rule": "One-year 95% loss (mu - 1.645 sigma)",
+          "measured": 0.006228640040694761,
+          "limit": "<= 10%",
+          "passed": true,
+          "kind": "risk"
+         },
+         {
+          "id": "G1",
+          "rule": "One-way turnover from current holdings",
+          "measured": 0.050000000000000024,
+          "limit": "<= 25% without committee approval",
+          "passed": true,
+          "kind": "governance"
+         }
+        ],
+        "verdict": "PASS - every checkable rule",
+        "passed": true,
+        "name": "Policy core, no JOBY",
+        "size": 0.0,
+        "delta_net_return": 0.0,
+        "delta_volatility": 0.0,
+        "delta_sharpe": 0.0,
+        "within_bear_loss_budget": true
+       },
+       {
+        "weights": {
+         "BIL": 0.05,
+         "AGG": 0.35526315789473684,
+         "ACWI": 0.5447368421052631,
+         "JOBY": 0.05
+        },
+        "dollars_usd_m": {
+         "BIL": 5.0,
+         "AGG": 35.526315789473685,
+         "ACWI": 54.47368421052631,
+         "JOBY": 5.0
+        },
+        "joby_weight": 0.05,
+        "joby_usd_m": 5.0,
+        "expected_return": 0.11422421673203488,
+        "net_return": 0.11406369041624541,
+        "volatility": 0.09438758390285285,
+        "sharpe": 0.7544306679613035,
+        "loss_95": 0.04120388510394753,
+        "reserve_weight": 0.05,
+        "payout_coverage_years": 1.6666666666666667,
+        "joby_bear_loss_usd_m": 5.0,
+        "joby_bear_loss_share": 0.05,
+        "joby_bear_loss_payout_years": 1.6666666666666667,
+        "rules": [
+         {
+          "id": "M1",
+          "rule": "Weights sum to 100%",
+          "measured": 0.9999999999999999,
+          "limit": "= 100%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M2",
+          "rule": "Long-only (lowest weight)",
+          "measured": 0.0,
+          "limit": ">= 0%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M3",
+          "rule": "Reserve-eligible (BIL, IEF) >= 3.0%",
+          "measured": 0.05,
+          "limit": ">= 3.0%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M4",
+          "rule": "Redeemable in 5 business days",
+          "measured": 0.9999999999999999,
+          "limit": ">= 90%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M5",
+          "rule": "Largest single company (Joby Aviation)",
+          "measured": 0.05,
+          "limit": "<= 8%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "O1",
+          "rule": "Expected return net of costs >= CPI + 4%",
+          "measured": 0.11406369041624541,
+          "limit": ">= 6.5%",
+          "passed": true,
+          "kind": "objective"
+         },
+         {
+          "id": "R1",
+          "rule": "One-year 95% loss (mu - 1.645 sigma)",
+          "measured": 0.04120388510394753,
+          "limit": "<= 10%",
+          "passed": true,
+          "kind": "risk"
+         },
+         {
+          "id": "G1",
+          "rule": "One-way turnover from current holdings",
+          "measured": 0.10000000000000005,
+          "limit": "<= 25% without committee approval",
+          "passed": true,
+          "kind": "governance"
+         }
+        ],
+        "verdict": "PASS - every checkable rule",
+        "passed": true,
+        "name": "Core + 5% JOBY",
+        "size": 0.05,
+        "delta_net_return": 0.00014354858712931073,
+        "delta_volatility": 0.021348810729715548,
+        "delta_sharpe": -0.21855034330916556,
+        "within_bear_loss_budget": false
+       },
+       {
+        "weights": {
+         "BIL": 0.05,
+         "AGG": 0.34342105263157896,
+         "ACWI": 0.526578947368421,
+         "JOBY": 0.08
+        },
+        "dollars_usd_m": {
+         "BIL": 5.0,
+         "AGG": 34.3421052631579,
+         "ACWI": 52.6578947368421,
+         "JOBY": 8.0
+        },
+        "joby_weight": 0.08,
+        "joby_usd_m": 8.0,
+        "expected_return": 0.11439316167378615,
+        "net_return": 0.11414981956852299,
+        "volatility": 0.11167833422173057,
+        "sharpe": 0.6383961367279037,
+        "loss_95": 0.06956104022622381,
+        "reserve_weight": 0.05,
+        "payout_coverage_years": 1.6666666666666667,
+        "joby_bear_loss_usd_m": 8.0,
+        "joby_bear_loss_share": 0.08,
+        "joby_bear_loss_payout_years": 2.6666666666666665,
+        "rules": [
+         {
+          "id": "M1",
+          "rule": "Weights sum to 100%",
+          "measured": 1.0,
+          "limit": "= 100%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M2",
+          "rule": "Long-only (lowest weight)",
+          "measured": 0.0,
+          "limit": ">= 0%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M3",
+          "rule": "Reserve-eligible (BIL, IEF) >= 3.0%",
+          "measured": 0.05,
+          "limit": ">= 3.0%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M4",
+          "rule": "Redeemable in 5 business days",
+          "measured": 1.0,
+          "limit": ">= 90%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M5",
+          "rule": "Largest single company (Joby Aviation)",
+          "measured": 0.08,
+          "limit": "<= 8%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "O1",
+          "rule": "Expected return net of costs >= CPI + 4%",
+          "measured": 0.11414981956852299,
+          "limit": ">= 6.5%",
+          "passed": true,
+          "kind": "objective"
+         },
+         {
+          "id": "R1",
+          "rule": "One-year 95% loss (mu - 1.645 sigma)",
+          "measured": 0.06956104022622381,
+          "limit": "<= 10%",
+          "passed": true,
+          "kind": "risk"
+         },
+         {
+          "id": "G1",
+          "rule": "One-way turnover from current holdings",
+          "measured": 0.13,
+          "limit": "<= 25% without committee approval",
+          "passed": true,
+          "kind": "governance"
+         }
+        ],
+        "verdict": "PASS - every checkable rule",
+        "passed": true,
+        "name": "Core + 8% JOBY",
+        "size": 0.08,
+        "delta_net_return": 0.0002296777394068944,
+        "delta_volatility": 0.03863956104859327,
+        "delta_sharpe": -0.33458487454256536,
+        "within_bear_loss_budget": false
+       }
+      ]
+     },
+     "forward": {
+      "joby_mu": -0.3562425027569791,
+      "rows": [
+       {
+        "weights": {
+         "BIL": 0.05,
+         "AGG": 0.375,
+         "ACWI": 0.575
+        },
+        "dollars_usd_m": {
+         "BIL": 5.0,
+         "AGG": 37.5,
+         "ACWI": 57.49999999999999
+        },
+        "joby_weight": 0.0,
+        "joby_usd_m": 0.0,
+        "expected_return": 0.11394264182911609,
+        "net_return": 0.1139201418291161,
+        "volatility": 0.0730387731731373,
+        "sharpe": 0.9729810112704691,
+        "loss_95": 0.006228640040694761,
+        "reserve_weight": 0.05,
+        "payout_coverage_years": 1.6666666666666667,
+        "joby_bear_loss_usd_m": 0.0,
+        "joby_bear_loss_share": 0.0,
+        "joby_bear_loss_payout_years": 0.0,
+        "rules": [
+         {
+          "id": "M1",
+          "rule": "Weights sum to 100%",
+          "measured": 1.0,
+          "limit": "= 100%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M2",
+          "rule": "Long-only (lowest weight)",
+          "measured": 0.0,
+          "limit": ">= 0%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M3",
+          "rule": "Reserve-eligible (BIL, IEF) >= 3.0%",
+          "measured": 0.05,
+          "limit": ">= 3.0%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M4",
+          "rule": "Redeemable in 5 business days",
+          "measured": 1.0,
+          "limit": ">= 90%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M5",
+          "rule": "Largest single company (Joby Aviation)",
+          "measured": 0.0,
+          "limit": "<= 8%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "O1",
+          "rule": "Expected return net of costs >= CPI + 4%",
+          "measured": 0.1139201418291161,
+          "limit": ">= 6.5%",
+          "passed": true,
+          "kind": "objective"
+         },
+         {
+          "id": "R1",
+          "rule": "One-year 95% loss (mu - 1.645 sigma)",
+          "measured": 0.006228640040694761,
+          "limit": "<= 10%",
+          "passed": true,
+          "kind": "risk"
+         },
+         {
+          "id": "G1",
+          "rule": "One-way turnover from current holdings",
+          "measured": 0.050000000000000024,
+          "limit": "<= 25% without committee approval",
+          "passed": true,
+          "kind": "governance"
+         }
+        ],
+        "verdict": "PASS - every checkable rule",
+        "passed": true,
+        "name": "Policy core, no JOBY",
+        "size": 0.0,
+        "delta_net_return": 0.0,
+        "delta_volatility": 0.0,
+        "delta_sharpe": 0.0,
+        "within_bear_loss_budget": true
+       },
+       {
+        "weights": {
+         "BIL": 0.05,
+         "AGG": 0.35526315789473684,
+         "ACWI": 0.5447368421052631,
+         "JOBY": 0.05
+        },
+        "dollars_usd_m": {
+         "BIL": 5.0,
+         "AGG": 35.526315789473685,
+         "ACWI": 54.47368421052631,
+         "JOBY": 5.0
+        },
+        "joby_weight": 0.05,
+        "joby_usd_m": 5.0,
+        "expected_return": 0.09024631133827461,
+        "net_return": 0.09008578502248514,
+        "volatility": 0.09438758390285285,
+        "sharpe": 0.5003940203187576,
+        "loss_95": 0.0651817904977078,
+        "reserve_weight": 0.05,
+        "payout_coverage_years": 1.6666666666666667,
+        "joby_bear_loss_usd_m": 5.0,
+        "joby_bear_loss_share": 0.05,
+        "joby_bear_loss_payout_years": 1.6666666666666667,
+        "rules": [
+         {
+          "id": "M1",
+          "rule": "Weights sum to 100%",
+          "measured": 0.9999999999999999,
+          "limit": "= 100%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M2",
+          "rule": "Long-only (lowest weight)",
+          "measured": 0.0,
+          "limit": ">= 0%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M3",
+          "rule": "Reserve-eligible (BIL, IEF) >= 3.0%",
+          "measured": 0.05,
+          "limit": ">= 3.0%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M4",
+          "rule": "Redeemable in 5 business days",
+          "measured": 0.9999999999999999,
+          "limit": ">= 90%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M5",
+          "rule": "Largest single company (Joby Aviation)",
+          "measured": 0.05,
+          "limit": "<= 8%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "O1",
+          "rule": "Expected return net of costs >= CPI + 4%",
+          "measured": 0.09008578502248514,
+          "limit": ">= 6.5%",
+          "passed": true,
+          "kind": "objective"
+         },
+         {
+          "id": "R1",
+          "rule": "One-year 95% loss (mu - 1.645 sigma)",
+          "measured": 0.0651817904977078,
+          "limit": "<= 10%",
+          "passed": true,
+          "kind": "risk"
+         },
+         {
+          "id": "G1",
+          "rule": "One-way turnover from current holdings",
+          "measured": 0.10000000000000005,
+          "limit": "<= 25% without committee approval",
+          "passed": true,
+          "kind": "governance"
+         }
+        ],
+        "verdict": "PASS - every checkable rule",
+        "passed": true,
+        "name": "Core + 5% JOBY",
+        "size": 0.05,
+        "delta_net_return": -0.023834356806630957,
+        "delta_volatility": 0.021348810729715548,
+        "delta_sharpe": -0.4725869909517115,
+        "within_bear_loss_budget": false
+       },
+       {
+        "weights": {
+         "BIL": 0.05,
+         "AGG": 0.34342105263157896,
+         "ACWI": 0.526578947368421,
+         "JOBY": 0.08
+        },
+        "dollars_usd_m": {
+         "BIL": 5.0,
+         "AGG": 34.3421052631579,
+         "ACWI": 52.6578947368421,
+         "JOBY": 8.0
+        },
+        "joby_weight": 0.08,
+        "joby_usd_m": 8.0,
+        "expected_return": 0.07602851304376973,
+        "net_return": 0.07578517093850658,
+        "volatility": 0.11167833422173057,
+        "sharpe": 0.29486801287672115,
+        "loss_95": 0.10792568885624022,
+        "reserve_weight": 0.05,
+        "payout_coverage_years": 1.6666666666666667,
+        "joby_bear_loss_usd_m": 8.0,
+        "joby_bear_loss_share": 0.08,
+        "joby_bear_loss_payout_years": 2.6666666666666665,
+        "rules": [
+         {
+          "id": "M1",
+          "rule": "Weights sum to 100%",
+          "measured": 1.0,
+          "limit": "= 100%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M2",
+          "rule": "Long-only (lowest weight)",
+          "measured": 0.0,
+          "limit": ">= 0%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M3",
+          "rule": "Reserve-eligible (BIL, IEF) >= 3.0%",
+          "measured": 0.05,
+          "limit": ">= 3.0%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M4",
+          "rule": "Redeemable in 5 business days",
+          "measured": 1.0,
+          "limit": ">= 90%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M5",
+          "rule": "Largest single company (Joby Aviation)",
+          "measured": 0.08,
+          "limit": "<= 8%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "O1",
+          "rule": "Expected return net of costs >= CPI + 4%",
+          "measured": 0.07578517093850658,
+          "limit": ">= 6.5%",
+          "passed": true,
+          "kind": "objective"
+         },
+         {
+          "id": "R1",
+          "rule": "One-year 95% loss (mu - 1.645 sigma)",
+          "measured": 0.10792568885624022,
+          "limit": "<= 10%",
+          "passed": false,
+          "kind": "risk"
+         },
+         {
+          "id": "G1",
+          "rule": "One-way turnover from current holdings",
+          "measured": 0.13,
+          "limit": "<= 25% without committee approval",
+          "passed": true,
+          "kind": "governance"
+         }
+        ],
+        "verdict": "FAIL - R1",
+        "passed": false,
+        "name": "Core + 8% JOBY",
+        "size": 0.08,
+        "delta_net_return": -0.03813497089060952,
+        "delta_volatility": 0.03863956104859327,
+        "delta_sharpe": -0.678112998393748,
+        "within_bear_loss_budget": false
+       }
+      ]
+     },
+     "bear": {
+      "joby_mu": -1.0,
+      "rows": [
+       {
+        "weights": {
+         "BIL": 0.05,
+         "AGG": 0.375,
+         "ACWI": 0.575
+        },
+        "dollars_usd_m": {
+         "BIL": 5.0,
+         "AGG": 37.5,
+         "ACWI": 57.49999999999999
+        },
+        "joby_weight": 0.0,
+        "joby_usd_m": 0.0,
+        "expected_return": 0.11394264182911609,
+        "net_return": 0.1139201418291161,
+        "volatility": 0.0730387731731373,
+        "sharpe": 0.9729810112704691,
+        "loss_95": 0.006228640040694761,
+        "reserve_weight": 0.05,
+        "payout_coverage_years": 1.6666666666666667,
+        "joby_bear_loss_usd_m": 0.0,
+        "joby_bear_loss_share": 0.0,
+        "joby_bear_loss_payout_years": 0.0,
+        "rules": [
+         {
+          "id": "M1",
+          "rule": "Weights sum to 100%",
+          "measured": 1.0,
+          "limit": "= 100%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M2",
+          "rule": "Long-only (lowest weight)",
+          "measured": 0.0,
+          "limit": ">= 0%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M3",
+          "rule": "Reserve-eligible (BIL, IEF) >= 3.0%",
+          "measured": 0.05,
+          "limit": ">= 3.0%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M4",
+          "rule": "Redeemable in 5 business days",
+          "measured": 1.0,
+          "limit": ">= 90%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M5",
+          "rule": "Largest single company (Joby Aviation)",
+          "measured": 0.0,
+          "limit": "<= 8%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "O1",
+          "rule": "Expected return net of costs >= CPI + 4%",
+          "measured": 0.1139201418291161,
+          "limit": ">= 6.5%",
+          "passed": true,
+          "kind": "objective"
+         },
+         {
+          "id": "R1",
+          "rule": "One-year 95% loss (mu - 1.645 sigma)",
+          "measured": 0.006228640040694761,
+          "limit": "<= 10%",
+          "passed": true,
+          "kind": "risk"
+         },
+         {
+          "id": "G1",
+          "rule": "One-way turnover from current holdings",
+          "measured": 0.050000000000000024,
+          "limit": "<= 25% without committee approval",
+          "passed": true,
+          "kind": "governance"
+         }
+        ],
+        "verdict": "PASS - every checkable rule",
+        "passed": true,
+        "name": "Policy core, no JOBY",
+        "size": 0.0,
+        "delta_net_return": 0.0,
+        "delta_volatility": 0.0,
+        "delta_sharpe": 0.0,
+        "within_bear_loss_budget": true
+       },
+       {
+        "weights": {
+         "BIL": 0.05,
+         "AGG": 0.35526315789473684,
+         "ACWI": 0.5447368421052631,
+         "JOBY": 0.05
+        },
+        "dollars_usd_m": {
+         "BIL": 5.0,
+         "AGG": 35.526315789473685,
+         "ACWI": 54.47368421052631,
+         "JOBY": 5.0
+        },
+        "joby_weight": 0.05,
+        "joby_usd_m": 5.0,
+        "expected_return": 0.05805843647612357,
+        "net_return": 0.0578979101603341,
+        "volatility": 0.09438758390285285,
+        "sharpe": 0.15937591675886584,
+        "loss_95": 0.09736966535985883,
+        "reserve_weight": 0.05,
+        "payout_coverage_years": 1.6666666666666667,
+        "joby_bear_loss_usd_m": 5.0,
+        "joby_bear_loss_share": 0.05,
+        "joby_bear_loss_payout_years": 1.6666666666666667,
+        "rules": [
+         {
+          "id": "M1",
+          "rule": "Weights sum to 100%",
+          "measured": 0.9999999999999999,
+          "limit": "= 100%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M2",
+          "rule": "Long-only (lowest weight)",
+          "measured": 0.0,
+          "limit": ">= 0%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M3",
+          "rule": "Reserve-eligible (BIL, IEF) >= 3.0%",
+          "measured": 0.05,
+          "limit": ">= 3.0%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M4",
+          "rule": "Redeemable in 5 business days",
+          "measured": 0.9999999999999999,
+          "limit": ">= 90%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M5",
+          "rule": "Largest single company (Joby Aviation)",
+          "measured": 0.05,
+          "limit": "<= 8%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "O1",
+          "rule": "Expected return net of costs >= CPI + 4%",
+          "measured": 0.0578979101603341,
+          "limit": ">= 6.5%",
+          "passed": false,
+          "kind": "objective"
+         },
+         {
+          "id": "R1",
+          "rule": "One-year 95% loss (mu - 1.645 sigma)",
+          "measured": 0.09736966535985883,
+          "limit": "<= 10%",
+          "passed": true,
+          "kind": "risk"
+         },
+         {
+          "id": "G1",
+          "rule": "One-way turnover from current holdings",
+          "measured": 0.10000000000000005,
+          "limit": "<= 25% without committee approval",
+          "passed": true,
+          "kind": "governance"
+         }
+        ],
+        "verdict": "FAIL - O1",
+        "passed": false,
+        "name": "Core + 5% JOBY",
+        "size": 0.05,
+        "delta_net_return": -0.056022231668782,
+        "delta_volatility": 0.021348810729715548,
+        "delta_sharpe": -0.8136050945116032,
+        "within_bear_loss_budget": false
+       },
+       {
+        "weights": {
+         "BIL": 0.05,
+         "AGG": 0.34342105263157896,
+         "ACWI": 0.526578947368421,
+         "JOBY": 0.08
+        },
+        "dollars_usd_m": {
+         "BIL": 5.0,
+         "AGG": 34.3421052631579,
+         "ACWI": 52.6578947368421,
+         "JOBY": 8.0
+        },
+        "joby_weight": 0.08,
+        "joby_usd_m": 8.0,
+        "expected_return": 0.024527913264328058,
+        "net_return": 0.0242845711590649,
+        "volatility": 0.11167833422173057,
+        "sharpe": -0.16628320448644573,
+        "loss_95": 0.1594262886356819,
+        "reserve_weight": 0.05,
+        "payout_coverage_years": 1.6666666666666667,
+        "joby_bear_loss_usd_m": 8.0,
+        "joby_bear_loss_share": 0.08,
+        "joby_bear_loss_payout_years": 2.6666666666666665,
+        "rules": [
+         {
+          "id": "M1",
+          "rule": "Weights sum to 100%",
+          "measured": 1.0,
+          "limit": "= 100%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M2",
+          "rule": "Long-only (lowest weight)",
+          "measured": 0.0,
+          "limit": ">= 0%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M3",
+          "rule": "Reserve-eligible (BIL, IEF) >= 3.0%",
+          "measured": 0.05,
+          "limit": ">= 3.0%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M4",
+          "rule": "Redeemable in 5 business days",
+          "measured": 1.0,
+          "limit": ">= 90%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "M5",
+          "rule": "Largest single company (Joby Aviation)",
+          "measured": 0.08,
+          "limit": "<= 8%",
+          "passed": true,
+          "kind": "hard"
+         },
+         {
+          "id": "O1",
+          "rule": "Expected return net of costs >= CPI + 4%",
+          "measured": 0.0242845711590649,
+          "limit": ">= 6.5%",
+          "passed": false,
+          "kind": "objective"
+         },
+         {
+          "id": "R1",
+          "rule": "One-year 95% loss (mu - 1.645 sigma)",
+          "measured": 0.1594262886356819,
+          "limit": "<= 10%",
+          "passed": false,
+          "kind": "risk"
+         },
+         {
+          "id": "G1",
+          "rule": "One-way turnover from current holdings",
+          "measured": 0.13,
+          "limit": "<= 25% without committee approval",
+          "passed": true,
+          "kind": "governance"
+         }
+        ],
+        "verdict": "FAIL - O1, R1",
+        "passed": false,
+        "name": "Core + 8% JOBY",
+        "size": 0.08,
+        "delta_net_return": -0.08963557067005119,
+        "delta_volatility": 0.03863956104859327,
+        "delta_sharpe": -1.1392642157569148,
+        "within_bear_loss_budget": false
+       }
+      ]
+     }
+    },
+    "bear_loss_budget": 0.03,
+    "max_size_within_bear_budget": 0.03
+   },
+   "binding": [
+    {
+     "constraint": "O1 return objective (CPI + 4%)",
+     "binding": true,
+     "weights_without_it": {
+      "BIL": 1.0
+     },
+     "shift": 0.19999999999999998
+    },
+    {
+     "constraint": "M3 payout reserve minimum",
+     "binding": false,
+     "weights_without_it": {
+      "BIL": 0.8,
+      "ACWI": 0.2
+     },
+     "shift": 0.0
+    },
+    {
+     "constraint": "M5 issuer cap on JOBY (after the corporate gate)",
+     "binding": false,
+     "weights_without_it": {
+      "BIL": 0.8,
+      "ACWI": 0.2
+     },
+     "shift": 0.0
+    },
+    {
+     "constraint": "R1 one-year 95% loss limit",
+     "binding": false,
+     "weights_without_it": {
+      "BIL": 0.8,
+      "ACWI": 0.2
+     },
+     "shift": 0.0
+    }
+   ],
+   "reserve_usd_m": 100.0,
+   "annual_payout_usd_m": 3.0,
+   "estimates": {
+    "BIL": {
+     "mu": 0.04285480244516256,
+     "vol": 0.002024818669587459
+    },
+    "IEF": {
+     "mu": 0.0329250535562979,
+     "vol": 0.06257284403838591
+    },
+    "AGG": {
+     "mu": 0.03965237495261664,
+     "vol": 0.05041226732709444
+    },
+    "LQD": {
+     "mu": 0.03982662640779359,
+     "vol": 0.06503692898551525
+    },
+    "ACWI": {
+     "mu": 0.16857436712978563,
+     "vol": 0.10919554433194976
+    },
+    "JOBY": {
+     "mu": 0.12331560511822615,
+     "vol": 0.8006510048002351
+    }
+   },
+   "window": [
+    "2023-12",
+    "2026-11"
+   ],
+   "baselines": {
+    "equal_weight": {
+     "weights": {
+      "BIL": 0.16666666666666666,
+      "IEF": 0.16666666666666666,
+      "AGG": 0.16666666666666666,
+      "LQD": 0.16666666666666666,
+      "ACWI": 0.16666666666666666,
+      "JOBY": 0.16666666666666666
+     },
+     "net_return": 0.07381480493498041,
+     "volatility": 0.15234563735258358,
+     "loss_95": 0.17679376851001957,
+     "verdict": "FAIL - M5, R1 (turnover needs committee approval)"
+    },
+    "inverse_vol": {
+     "weights": {
+      "BIL": 0.8891022995094892,
+      "IEF": 0.028770802460498054,
+      "AGG": 0.035710969386460935,
+      "LQD": 0.027680749434231485,
+      "ACWI": 0.016486670277930094,
+      "JOBY": 0.0022485089313903097
+     },
+     "net_return": 0.04417913355040229,
+     "volatility": 0.007574099013268234,
+     "loss_95": -0.031719740673576045,
+     "verdict": "FAIL - O1 (turnover needs committee approval)"
+    },
+    "benchmark": {
+     "weights": {
+      "BIL": 0.0,
+      "IEF": 0.0,
+      "AGG": 0.4,
+      "LQD": 0.0,
+      "ACWI": 0.6,
+      "JOBY": 0.0
+     },
+     "net_return": 0.11700557025891803,
+     "volatility": 0.07647629045021631,
+     "loss_95": 0.008797927531687816,
+     "verdict": "FAIL - M3"
+    },
+    "constrained": {
+     "weights": {
+      "BIL": 0.8,
+      "IEF": 0.0,
+      "AGG": 0.0,
+      "LQD": 0.0,
+      "ACWI": 0.2,
+      "JOBY": 0.0
+     },
+     "net_return": 0.06763871538208718,
+     "volatility": 0.022119893178571562,
+     "loss_95": -0.03125149110333696,
+     "verdict": "PASS - every checkable rule (turnover needs committee approval)"
+    }
+   }
+  },
+  "decision": {
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0,
+   "joby_usd_m": 0.0,
+   "why": [
+    "Eligibility test E1 fails: FAA type certificate issued (validated, human-approved evidence) (evidence state UNVERIFIED).",
+    "Eligibility test E2 fails: Price at or below 75% of base value (price $4.02 vs threshold $0.09 (base value $0.12)).",
+    "Eligibility test E4 fails: Forward expected return at least the mandate objective (-35.6% a year vs 6.5%)."
+   ],
+   "drivers": [
+    "Price $4.02 is above the bull-case value $3.37; base $0.12, bear $0.00.",
+    "Forward expected return -35.6% a year over 3 years, against a trailing 36-month mean of 12.3% and an objective of 6.5%.",
+    "Probability of loss on these scenarios 80%; bear-case loss 100%.",
+    "Issuer cap passed to the mandate: 0% (mandate limit 8%).",
+    "Optimizer JOBY weight: 0% on the trailing mean, 0% integrated."
+   ],
+   "reversal_triggers": [
+    {
+     "monitor": "FAA type certificate",
+     "trigger": "Issued, stated in a filing, validated by the evidence guard and approved by the analyst",
+     "effect": "Eligibility test E1 passes; probability set moves to CERTIFIED; re-run the system"
+    },
+    {
+     "monitor": "JOBY price",
+     "trigger": "At or below $0.09 (75% of base value) with E1 passed",
+     "effect": "E2 passes; with E3 and E4, DEFER becomes INITIATE (limited)"
+    },
+    {
+     "monitor": "Forward return",
+     "trigger": "Price at or below $0.89 on today's scenario values (forward return reaches the 6.5% objective)",
+     "effect": "E4 passes"
+    },
+    {
+     "monitor": "Liquidity runway (conditional financing excluded)",
+     "trigger": "Below 12 months (today 15.7)",
+     "effect": "DEFER becomes EXCLUDE"
+    },
+    {
+     "monitor": "Certification deadline",
+     "trigger": "No type certificate by 2027-12-31",
+     "effect": "DEFER becomes EXCLUDE (Project 1 delay trigger)"
+    },
+    {
+     "monitor": "Paid eVTOL service",
+     "trigger": "Two reported quarters of fare-paying eVTOL passenger revenue with fleet, hours and fare disclosed",
+     "effect": "Replace the judgment drivers in the operating plan and re-value"
+    }
+   ],
+   "hypothetical": false,
+   "conditions": "Hold 0% JOBY. Keep it on the watch list and re-run this system at each 10-Q/10-K and at every December rebalance."
+  }
+ },
+ "system_use": {
+  "decision": "REVISE",
+  "why": "The engines and the action hold, but required evidence is incomplete: U5, U6, U7.",
+  "criteria": [
+   {
+    "id": "U1",
+    "criterion": "Reused engines reproduce Project 1 ($0.34 base) and Project 2 (BIL 85% / ACWI 15%)",
+    "met": true,
+    "evidence": "Project 1 base value $0.3351 (expected $0.34); Project 2 constrained {'BIL': 0.85, 'ACWI': 0.15} (expected BIL 0.85 / ACWI 0.15); JOBY trailing mean 22.68% (expected 22.68%)",
+    "fatal": true
+   },
+   {
+    "id": "U2",
+    "criterion": "All unit and integration tests pass",
+    "met": true,
+    "evidence": "81 tests run, 0 failed or errored (2026-12-10T19:32:02+00:00); outputs/validation/test_output.txt",
+    "fatal": true
+   },
+   {
+    "id": "U3",
+    "criterion": "Cross-component tests behave as specified",
+    "met": true,
+    "evidence": "12 of 12 cross-component tests behave as specified",
+    "fatal": true
+   },
+   {
+    "id": "U4",
+    "criterion": "Action unchanged across the probability and horizon grid",
+    "met": true,
+    "evidence": "100% of 44 cells keep the action",
+    "robustness": true
+   },
+   {
+    "id": "U5",
+    "criterion": "A real AI evidence run is recorded and passes the guards",
+    "met": false,
+    "evidence": "no run recorded: evidence state UNVERIFIED, gates closed"
+   },
+   {
+    "id": "U6",
+    "criterion": "Human review of flagged AI items is complete",
+    "met": false,
+    "evidence": "no run to review"
+   },
+   {
+    "id": "U7",
+    "criterion": "Locked Changed-Input Record complete (prediction committed before the run)",
+    "met": false,
+    "evidence": "prediction not yet committed; experiment not run"
+   }
+  ],
+  "scope": "Screening and capping a single-company (JOBY) position in the Meridian reserve. Not approved for setting the core allocation: Project 2 rejected the optimizer for that use."
+ },
+ "recommendation_of_record": {
+  "_note": "The analyst's recorded two-part recommendation. The engine (src/decision_engine.py) proposes; this file is the decision of record that the app and the memo display. tests/test_decision_engine.py fails if the two disagree and 'difference_reason' is empty.",
+  "analyst": "Tobey Uhm",
+  "status": "DRAFT - prepared with Claude on 2026-12-10 from the system's output; Tobey to confirm or change before submission",
+  "decision_date": "2026-11-30",
+  "investment_action": "DEFER INVESTMENT PENDING MILESTONES",
+  "joby_weight": 0.0,
+  "system_use": "REVISE",
+  "system_use_target_when_evidence_complete": "APPROVE",
+  "difference_reason": "",
+  "committee_ask": [
+   "Vote to hold 0% of the reserve in JOBY and keep it on the watch list (DEFER pending milestones).",
+   "Adopt the corporate gate as a standing rule: no single-company position is funded on a trailing-mean return alone; it needs a passed eligibility test from this system.",
+   "System use: see the Executive page for the current status. Approve the system only for screening and capping a JOBY position, and only once criteria U5-U7 (real AI run, human review, locked record) are complete; until then, REVISE."
+  ],
+  "cannot_establish": [
+   "When, or whether, the FAA will issue the type certificate. The system reads what Joby has disclosed; it does not forecast the FAA.",
+   "What a paid eVTOL seat will earn. Fleet, utilization, fare and margins are my judgment until Joby reports paid-service quarters.",
+   "That the market price is wrong. A reverse DCF shows what the price needs; it does not prove mispricing.",
+   "The scenario probabilities. They are my judgment, written before the AI run and tested from 0% to 100% bull.",
+   "Tail risk of the reserve. The one-year 95% loss is a normal-distribution measure that Project 2 showed understates a year like 2022."
+  ],
+  "system_use_reversal": [
+   {
+    "from_to": "APPROVE -> REVISE",
+    "trigger": "The AI guard rejects or flags more than a third of items on a new filing packet, or any item I approved is later contradicted by a filing."
+   },
+   {
+    "from_to": "APPROVE -> DEFER",
+    "trigger": "The action changes inside the probability and horizon grid (criterion U4 below 100%)."
+   },
+   {
+    "from_to": "APPROVE -> REJECT",
+    "trigger": "A reused engine stops reproducing Project 1's $0.34 or Project 2's BIL 85% / ACWI 15%, or any test fails."
+   },
+   {
+    "from_to": "REVISE -> APPROVE",
+    "trigger": "Criteria U1-U7 all met: real GenAI Studio run recorded, my review of flagged items recorded, Locked Changed-Input Record complete."
+   }
+  ]
+ }
+}

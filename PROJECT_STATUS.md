@@ -1,0 +1,69 @@
+# Project status
+
+Last updated: December 10, 2026 (end of the build session with Claude).
+
+## Where things stand
+
+| Phase | What | Status |
+|---|---|---|
+| 1 | Recover Project 1, Project 2, labs; read the capstone brief and checklist | Done |
+| 2 | Architecture, decision date (Nov. 30, 2026), data, assumptions | Done |
+| 3 | Corporate model updated to the Q3 2026 10-Q; portfolio engine on November data | Done; regressions pass |
+| 4 | Purdue GenAI Studio component and ten guards | Built and tested with synthetic fixtures. **No real run yet** |
+| 5 | Web app, 7 pages | Done; checked in a browser |
+| 6 | Tests, cross-component tests, locked experiment prepared | 81 tests pass; 12 of 12 cross-component; locked experiment **not run** |
+| 7 | Memo, validation record, methodology, sources, launch post, scripts, manifest | Drafted from executed output; PENDING lines marked |
+| 8 | Locked experiment | **Waiting for Tobey's committed prediction** |
+| 9 | Final reconciliation, audit, package | Audit done on the current state (`docs/rubric-audit.md`); final reconciliation after phase 8 |
+
+## Verified results (baseline, November 30, 2026)
+
+- Action: DEFER INVESTMENT PENDING MILESTONES, JOBY 0%. System use (engine and record): REVISE.
+- JOBY: price $4.02; values bear $0.00 / base $0.12 / bull $3.37; forward return -35.6% a year;
+  trailing mean +12.3%; runway 15.7 months; issuer cap passed 0%.
+- Portfolios: all four BIL 80% / ACWI 20%; net return 6.76%; volatility 2.21%.
+- Tests: 81 run, 0 failed. Cross-component: 12 of 12. Robustness: 44 of 44 cells unchanged.
+
+## What only Tobey can do (in order)
+
+1. **Read the package.** README, memo, validation record. Change anything that is not true for you.
+2. **Push to GitHub** (`docs/github-upload.md`, steps 1-3).
+3. **Locked prediction.** AI closed. Fill Part A of `docs/locked-changed-input.md`. Commit. Push.
+   Run `python locked_test.py`. Fill Part B.
+4. **Real AI run.** Put your GenAI Studio key in `.env`. Run `python tools/ai_evidence_run.py --api`
+   (or the manual protocol). Review every flagged item on page 6 of the app. Fill sections 6.3
+   and 6.4 of the validation record.
+5. **Confirm the recommendation.** Re-run `python tools/run_validation.py` and `python analysis.py`.
+   Set the final system-use word in `config/recommendation.json`. Make the memo, launch post and
+   scripts match.
+6. **Record three videos**, upload to YouTube (Unlisted or Public), correct the transcripts.
+7. **Fill the manifest**, tag `capstone-submission`, check every link logged out, submit in Brightspace.
+
+## Open items and known weaknesses
+
+- No real AI reply recorded. Evidence state UNVERIFIED. (Rubric audit rows 8-9.)
+- Locked Changed-Input Record empty. (Row 10.)
+- Recommendation of record is a draft. (Rows 2, 16.)
+- Clean run done on a copy on the build machine, not yet from a GitHub clone on another computer.
+- Modelled Q4 2026 cash use is at the high end of management's guidance (disclosed).
+- Standard-library web app, not Streamlit: compiled packages are blocked on the build machine.
+
+## What was not done, and why
+
+- **The locked experiment was not run and its result is not known.** The brief requires the
+  prediction first. No test, sensitivity or what-if in this repository uses `base_delay_years = 1`.
+- **No GenAI Studio call was made.** There was no key on the machine and Claude does not handle
+  credentials. No reply was simulated.
+- **Nothing was committed or pushed.** Tobey's existing repositories were only read.
+
+## Commands
+
+| Purpose | Command |
+|---|---|
+| Run the app | `python app.py` |
+| Baseline outputs | `python analysis.py` |
+| Tests | `python -m unittest discover -s tests` |
+| Full validation | `python tools/run_validation.py` |
+| Lock status | `python locked_test.py --check` |
+| AI run | `python tools/ai_evidence_run.py --api` |
+| Manual AI protocol | `python tools/ai_evidence_run.py --show-prompt`, then `--manual reply.txt --model-label "..."` |

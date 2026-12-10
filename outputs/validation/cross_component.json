@@ -1,0 +1,110 @@
+[
+  {
+    "id": "X1a",
+    "purpose": "Contradiction: the portfolio side likes JOBY on its trailing mean; the corporate side says the price is above the bull value.",
+    "inputs": "Trailing 36-month mean 12.33%; price $4.02; bull value $3.37; 8% JOBY on the policy core",
+    "expected": "The mandate checker passes the 8% position on the trailing mean; the integrated system must not fund it.",
+    "actual": "Trailing mean: 8% position PASS - every checkable rule (net 11.41%). Forward return -35.62%: same position FAIL - R1 (net 7.58%, 95% loss 10.79%). Cap passed 0%; action DEFER INVESTMENT PENDING MILESTONES at 0%.",
+    "result": "PASS",
+    "interpretation": "The rule checker alone would let $8M into JOBY. The corporate input turns the same position into a mandate failure and the gate sets the cap to 0%."
+  },
+  {
+    "id": "X1b",
+    "purpose": "Contradiction in history: did Project 2's process ever buy JOBY on the trailing mean, and what does the gate do there?",
+    "inputs": "Walk-forward 2012-01 to 2026-11, December rebalances; gate = no FAA type certificate at any date, so cap 0%",
+    "expected": "The December 2024 purchase is blocked; if no other mix passes, the system reports a STOP instead of inventing one.",
+    "actual": "As run: JOBY held at ['2024-12'] ($5.0M). Gated: no feasible mix at 2024-12 -> STOP, benchmark held; 2025 return 14.3% as run vs 16.3% gated; holdout 6.28% vs 6.41% a year.",
+    "result": "PASS",
+    "interpretation": "In December 2024 the optimizer needed JOBY's trailing mean to meet the 6.5% objective at all. Without it the honest answer was 'no feasible portfolio'."
+  },
+  {
+    "id": "X2a",
+    "purpose": "Shared input failure: risk-free rate in the valuation differs from the Treasury curve the portfolio uses.",
+    "inputs": "Corporate risk-free set to 4.20% (Project 1's value); curve says 4.94%",
+    "expected": "Run stops with a mismatch message.",
+    "actual": "Run stopped: Risk-free rate mismatch: corporate file has 0.042, Treasury curve gives 0.0494 (2026-11-27). Re-freeze the corporate input.",
+    "result": "PASS",
+    "interpretation": "A 74 bp gap in the discount rate would move every scenario value; the two components may not use different rates silently."
+  },
+  {
+    "id": "X2b",
+    "purpose": "Shared input failure: stale Treasury curve.",
+    "inputs": "Curve truncated at 2026-10-30 for a 2026-11-30 decision",
+    "expected": "Run stops: stale.",
+    "actual": "Run stopped: Shared input stale: latest Treasury observation 2026-10-30 is 31 days before the decision date (limit 7).",
+    "result": "PASS",
+    "interpretation": "A month-old yield is not 'known at the decision date'."
+  },
+  {
+    "id": "X2c",
+    "purpose": "Shared input failure: Treasury curve missing.",
+    "inputs": "curve = None",
+    "expected": "Run stops: missing.",
+    "actual": "Run stopped: Shared input missing: no Treasury curve, so the corporate discount rate cannot be set.",
+    "result": "PASS",
+    "interpretation": "No discount rate, no valuation, no forward return - the system does not fall back to a default."
+  },
+  {
+    "id": "X3a",
+    "purpose": "Interface: decision dates must agree across components.",
+    "inputs": "Corporate valuation date 2026-09-01, mandate 2026-11-30",
+    "expected": "Run stops: dates disagree.",
+    "actual": "Run stopped: Decision dates disagree across components: {'corporate valuation_date': '2026-09-01', 'mandate decision_as_of': '2026-11-30', 'integration decision_date': '2026-11-30'}",
+    "result": "PASS",
+    "interpretation": "Prevents Project 1's September valuation being paired with November prices."
+  },
+  {
+    "id": "X3b",
+    "purpose": "Interface: stale financial statements.",
+    "inputs": "Balance sheet dated 2026-06-30 (153 days old)",
+    "expected": "Run stops: stale.",
+    "actual": "Run stopped: Corporate balance sheet is 153 days old on the decision date (limit 135): stale.",
+    "result": "PASS",
+    "interpretation": "Cash burned since June would be missed."
+  },
+  {
+    "id": "X4",
+    "purpose": "Interface: the valuation price must be the price series the optimizer uses.",
+    "inputs": "Valuation price $6.69 vs month-end $4.02",
+    "expected": "Run stops: price mismatch.",
+    "actual": "Run stopped: Price mismatch: valuation uses $6.69, portfolio data has $4.02 for 2026-11.",
+    "result": "PASS",
+    "interpretation": "A forward return computed against the wrong price would be passed to the optimizer as if it were current."
+  },
+  {
+    "id": "X5",
+    "purpose": "Invalid scenario probabilities.",
+    "inputs": "bear 60% / base 60% / bull 20%",
+    "expected": "Run stops.",
+    "actual": "Run stopped: Scenario probabilities must sum to 100% (they sum to 140.00%)",
+    "result": "PASS",
+    "interpretation": "An expected value built on probabilities that sum to 140% is not an expected value."
+  },
+  {
+    "id": "X6",
+    "purpose": "Unsupported AI evidence (synthetic test input, not a model reply): a fabricated quote says the type certificate was issued.",
+    "inputs": "One item, quote not in the source, even with a human 'approve' recorded",
+    "expected": "Guard rejects it; the gate stays closed; cap stays 0%.",
+    "actual": "Item REJECT by ['G5 evidence']; evidence state UNVERIFIED; E1 FAIL; cap 0%",
+    "result": "PASS",
+    "interpretation": "A hallucinated milestone cannot reach the eligibility test, with or without a careless approval."
+  },
+  {
+    "id": "X7",
+    "purpose": "Corporate downside reaches the action: runway below 12 months.",
+    "inputs": "A further $600M committed use of cash (hypothetical)",
+    "expected": "Action changes from DEFER to EXCLUDE.",
+    "actual": "Runway 10.3 months; action EXCLUDE JOBY",
+    "result": "PASS",
+    "interpretation": "The liquidity trigger from Project 1 is live in the integrated decision."
+  },
+  {
+    "id": "X8",
+    "purpose": "Infeasible mandate.",
+    "inputs": "ACWI expected return 12 points lower",
+    "expected": "Reported as NO FEASIBLE MIX; no constraint relaxed.",
+    "actual": "feasible=False; verdict NO FEASIBLE MIX; best return inside the hard rules 4.81%",
+    "result": "PASS",
+    "interpretation": "The system says the mandate cannot be met rather than manufacturing a compliant portfolio."
+  }
+]

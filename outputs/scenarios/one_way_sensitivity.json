@@ -1,0 +1,56 @@
+[
+ {
+  "driver": "Fleet size, all years",
+  "low_label": "x0.7",
+  "low_value": -2.2661043202115154,
+  "high_label": "x1.3",
+  "high_value": 2.131891887865207,
+  "swing": 4.397996208076723,
+  "base_value": 0.11510231639672999
+ },
+ {
+  "driver": "Revenue per flight hour",
+  "low_label": "x0.8",
+  "low_value": -1.4597577970396791,
+  "high_label": "x1.2",
+  "high_value": 1.4932817827275078,
+  "swing": 2.9530395797671867,
+  "base_value": 0.11510231639672999
+ },
+ {
+  "driver": "Steady-state gross margin",
+  "low_label": "35%",
+  "low_value": -0.9526739054734968,
+  "high_label": "45%",
+  "high_value": 1.176403975844239,
+  "swing": 2.129077881317736,
+  "base_value": 0.11510231639672999
+ },
+ {
+  "driver": "Beta",
+  "low_label": "2.2",
+  "low_value": -0.5389215245483622,
+  "high_label": "1.4",
+  "high_value": 1.1870410519469647,
+  "swing": 1.725962576495327,
+  "base_value": 0.11510231639672999
+ },
+ {
+  "driver": "Equity risk premium",
+  "low_label": "6%",
+  "low_value": -0.4865841643743984,
+  "high_label": "4%",
+  "high_value": 1.0531479656542952,
+  "swing": 1.5397321300286937,
+  "base_value": 0.11510231639672999
+ },
+ {
+  "driver": "Terminal growth",
+  "low_label": "2%",
+  "low_value": 0.07114162010759884,
+  "high_label": "4%",
+  "high_value": 0.16504089442785427,
+  "swing": 0.09389927432025544,
+  "base_value": 0.11510231639672999
+ }
+]

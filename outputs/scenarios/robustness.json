@@ -1,0 +1,317 @@
+{
+ "cells": [
+  {
+   "p_bull": 0.0,
+   "horizon": 1,
+   "mu_forward": -0.981649126030443,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.0,
+   "horizon": 2,
+   "mu_forward": -0.8554006023494106,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.0,
+   "horizon": 3,
+   "mu_forward": -0.7122581305086744,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.0,
+   "horizon": 5,
+   "mu_forward": -0.501032426904178,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.1,
+   "horizon": 1,
+   "mu_forward": -0.8880739376449904,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.1,
+   "horizon": 2,
+   "mu_forward": -0.642888595187303,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.1,
+   "horizon": 3,
+   "mu_forward": -0.47427186617216877,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.1,
+   "horizon": 5,
+   "mu_forward": -0.2836467803951017,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.2,
+   "horizon": 1,
+   "mu_forward": -0.7944987492595379,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.2,
+   "horizon": 2,
+   "mu_forward": -0.5161114538515272,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.2,
+   "horizon": 3,
+   "mu_forward": -0.3562425027569791,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.2,
+   "horizon": 5,
+   "mu_forward": -0.1910831798316579,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.3,
+   "horizon": 1,
+   "mu_forward": -0.7009235608740854,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.3,
+   "horizon": 2,
+   "mu_forward": -0.41624688888189454,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.3,
+   "horizon": 3,
+   "mu_forward": -0.2704671084932152,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.3,
+   "horizon": 5,
+   "mu_forward": -0.12803829415374757,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.4,
+   "horizon": 1,
+   "mu_forward": -0.6073483724886326,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.4,
+   "horizon": 2,
+   "mu_forward": -0.33112985984837695,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.4,
+   "horizon": 3,
+   "mu_forward": -0.20117200310797279,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.4,
+   "horizon": 5,
+   "mu_forward": -0.07924846302511879,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.5,
+   "horizon": 1,
+   "mu_forward": -0.5137731841031801,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.5,
+   "horizon": 2,
+   "mu_forward": -0.25568364653674536,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.5,
+   "horizon": 3,
+   "mu_forward": -0.14217813375577626,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.5,
+   "horizon": 5,
+   "mu_forward": -0.0390323817447743,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.6,
+   "horizon": 1,
+   "mu_forward": -0.42019799571772765,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.6,
+   "horizon": 2,
+   "mu_forward": -0.1872107261539303,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.6,
+   "horizon": 3,
+   "mu_forward": -0.09034359695207239,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.6,
+   "horizon": 5,
+   "mu_forward": -0.004601654473749051,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.7,
+   "horizon": 1,
+   "mu_forward": -0.326622807332275,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.7,
+   "horizon": 2,
+   "mu_forward": -0.12407421928247486,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.7,
+   "horizon": 3,
+   "mu_forward": -0.043825969163567624,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.7,
+   "horizon": 5,
+   "mu_forward": 0.025634574499090013,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.8,
+   "horizon": 1,
+   "mu_forward": -0.23304761894682235,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.8,
+   "horizon": 2,
+   "mu_forward": -0.06519224277288405,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.8,
+   "horizon": 3,
+   "mu_forward": -0.0014412763922330152,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.8,
+   "horizon": 5,
+   "mu_forward": 0.05267583168811307,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.9,
+   "horizon": 1,
+   "mu_forward": -0.13947243056136993,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.9,
+   "horizon": 2,
+   "mu_forward": -0.009805517780282047,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.9,
+   "horizon": 3,
+   "mu_forward": 0.037621765300722476,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 0.9,
+   "horizon": 5,
+   "mu_forward": 0.07719401024516048,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 1.0,
+   "horizon": 1,
+   "mu_forward": -0.045897242175917286,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 1.0,
+   "horizon": 2,
+   "mu_forward": 0.04264312315612573,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 1.0,
+   "horizon": 3,
+   "mu_forward": 0.07394620366267035,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  },
+  {
+   "p_bull": 1.0,
+   "horizon": 5,
+   "mu_forward": 0.09966398648192132,
+   "action": "DEFER INVESTMENT PENDING MILESTONES",
+   "joby_weight": 0.0
+  }
+ ],
+ "base_action": "DEFER INVESTMENT PENDING MILESTONES",
+ "share_same_action": 1.0,
+ "share_mu_above_objective": 0.06818181818181818,
+ "max_mu_forward": 0.09966398648192132,
+ "min_mu_forward": -0.981649126030443
+}

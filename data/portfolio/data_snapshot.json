@@ -1,0 +1,15 @@
+{
+  "downloaded_utc": "2026-12-10T18:58:59+00:00",
+  "files": {
+    "prices_monthly.csv": {
+      "rows": 224,
+      "sha256": "488f0110bd38f9703cc4f87449fc14e084d98d3f20ce503e4b32877fac7dc1bc",
+      "source": "Yahoo Finance chart API, interval=1mo, adjclose"
+    },
+    "treasury_curve_daily.csv": {
+      "rows": 4727,
+      "sha256": "f5ea681f558f7ca4f0edcfc55dca8e4a2afd0a746bbec6dd3f6179ec5c86340f",
+      "source": "U.S. Treasury daily par yield curve CSV"
+    }
+  }
+}

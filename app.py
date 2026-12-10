@@ -42,6 +42,7 @@ header p{margin:2px 0 0;font-size:12px;color:#c9d4e0}
 nav{background:#fff;border-bottom:1px solid var(--line);padding:0 16px;display:flex;flex-wrap:wrap}
 nav a{padding:10px 12px;color:var(--mute);text-decoration:none;font-size:13px;border-bottom:3px solid transparent}
 nav a.on{color:var(--navy);border-bottom-color:var(--accent);font-weight:600}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 .wrap{display:grid;grid-template-columns:270px 1fr;gap:20px;padding:20px 24px;max-width:1500px}
 @media(max-width:1000px){.wrap{grid-template-columns:1fr}}
 aside,section.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px}
@@ -591,9 +592,96 @@ def page_method(r, gate, changed):
             ["Unit and integration tests", pf(vs["tests_ok"]), e(vs["tests_note"])],
             ["Cross-component tests", pf(vs["cross_ok"]), e(vs["cross_note"])],
             ["Robustness grid", pct(vs["robust_share"], 0) + " unchanged", f"{vs['robust_cells']} cells"]]))
+    out += card("Documents", "<p>Read in the browser (useful while recording):</p><ul>" +
+                "".join(f'<li><a href="/doc?f={k}">{e(v)}</a></li>' for k, v in DOCS.items()) + "</ul>")
     out += card("Reproduce", "<pre>python analysis.py              # baseline outputs\npython -m unittest discover -s tests\n"
                 "python tools/run_validation.py  # tests, regression, cross-component tests\npython locked_test.py --check   # lock status (does not run the experiment)</pre>")
     return out
+
+
+# ---------------------------------------------------------------- document viewer
+DOCS = {"video-1-script": "Video 1 script", "video-2-script": "Video 2 script", "video-3-script": "Video 3 script",
+        "decision-memo": "Decision memo", "validation-and-ai-use": "Validation and AI use",
+        "locked-changed-input": "Locked Changed-Input Record", "methodology": "Methodology",
+        "source-register": "Source register", "launch-post": "Launch post draft", "manifest": "Manifest",
+        "recording-guide": "Recording guide", "rubric-audit": "Rubric audit"}
+
+
+def _inline(text):
+    import re
+    t = e(text)
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    t = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", t)
+    t = re.sub(r"(?<![*\w])\*([^*]+)\*(?![*\w])", r"<i>\1</i>", t)
+    t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', t)
+    return re.sub(r"&lt;(https?://[^&\s]+)&gt;", r'<a href="\1">\1</a>', t)
+
+
+def render_markdown(md):
+    """Small Markdown-to-HTML converter for the docs/ files: headings, tables, lists, code, paragraphs."""
+    out, para, lines, i = [], [], md.split("\n"), 0
+
+    def flush():
+        if para:
+            out.append("<p>" + _inline(" ".join(para)) + "</p>")
+            para.clear()
+    while i < len(lines):
+        ln = lines[i]
+        if ln.startswith("```"):
+            flush()
+            j = i + 1
+            while j < len(lines) and not lines[j].startswith("```"):
+                j += 1
+            out.append("<pre>" + e("\n".join(lines[i + 1:j])) + "</pre>")
+            i = j + 1
+            continue
+        if ln.startswith("|"):
+            flush()
+            rows = []
+            while i < len(lines) and lines[i].startswith("|"):
+                rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
+                i += 1
+            body = [r for r in rows[1:] if not all(set(c) <= set("-: ") for c in r)]
+            out.append("<table><thead><tr>" + "".join(f"<th>{_inline(c)}</th>" for c in rows[0]) + "</tr></thead><tbody>" +
+                       "".join("<tr>" + "".join(f"<td>{_inline(c)}</td>" for c in r) + "</tr>" for r in body) + "</tbody></table>")
+            continue
+        if ln.startswith("#"):
+            flush()
+            n = min(len(ln) - len(ln.lstrip("#")), 3)
+            out.append(f"<h{n + 1}>{_inline(ln.lstrip('#').strip())}</h{n + 1}>")
+        elif ln.strip() == "---":
+            flush()
+            out.append("<hr>")
+        elif ln.lstrip().startswith(("- ", "* ")) or (ln.lstrip()[:1].isdigit() and ". " in ln.lstrip()[:4]):
+            flush()
+            items = []
+            while i < len(lines) and (lines[i].lstrip().startswith(("- ", "* ")) or (lines[i].lstrip()[:1].isdigit() and ". " in lines[i].lstrip()[:4])
+                                      or (lines[i].startswith("  ") and lines[i].strip() and items)):
+                cur = lines[i].lstrip()
+                if cur.startswith(("- ", "* ")) or (cur[:1].isdigit() and ". " in cur[:4]):
+                    items.append(cur.split(" ", 1)[1])
+                else:
+                    items[-1] += " " + cur
+                i += 1
+            out.append("<ul>" + "".join(f"<li>{_inline(x)}</li>" for x in items) + "</ul>")
+            continue
+        elif not ln.strip():
+            flush()
+        else:
+            para.append(ln.strip())
+        i += 1
+    flush()
+    return "\n".join(out)
+
+
+def page_doc(name):
+    if name not in DOCS:
+        return None
+    path = ROOT / "docs" / f"{name}.md"
+    links = " | ".join(f'<a href="/doc?f={k}">{e(v)}</a>' for k, v in DOCS.items())
+    body = (f'<section class="card" style="max-width:900px;font-size:16px;line-height:1.65">'
+            f'<p><small>{links}</small></p>{render_markdown(path.read_text(encoding="utf-8"))}</section>')
+    return shell("/doc", "", body, "", f"docs/{name}.md")
 
 
 RENDER = {"/": page_executive, "/corporate": page_corporate, "/valuation": page_valuation, "/portfolio": page_portfolio,
@@ -632,7 +720,7 @@ def shell(path, qs, body, side, sub=""):
 <title>JOBY / Meridian integrated system</title><style>{STYLE}</style></head><body>
 <header><h1>Integrated Financial Analysis System: Joby Aviation and the Meridian Foundation Reserve</h1>
 <p>FIN 43900 Capstone - Tobey Uhm - {e(sub)}</p></header><nav>{nav}</nav>
-<div class="wrap">{side}<main>{body}</main></div>
+<div class="wrap"{'' if side else ' style="grid-template-columns:1fr"'}>{side}<main>{body}</main></div>
 <footer>Fictional client. Education, not investment advice. Sources: docs/source-register.md.</footer></body></html>"""
 
 
@@ -652,6 +740,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         url = urlparse(self.path)
+        if url.path == "/doc":
+            page = page_doc((parse_qs(url.query).get("f") or [""])[-1])
+            return self.send_html(page or shell("", "", '<div class="banner err">Document not found.</div>', ""), 200 if page else 404)
         if url.path not in RENDER:
             return self.send_html(shell("", "", '<div class="banner err">Page not found.</div>', ""), 404)
         q = {k: v[-1] for k, v in parse_qs(url.query).items() if k in FIELDS}

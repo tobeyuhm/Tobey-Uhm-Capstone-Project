@@ -1,7 +1,7 @@
 # Video 2 script - Technical overview
 
 Limit 10:00. Target 9:00 (about 1,250 spoken words). Face on camera in a corner; screen share throughout.
-Lines in [brackets] are directions. PENDING lines must be replaced with what actually happened.
+Lines in [brackets] are directions. The AI-run and locked-test sections were filled from the records on December 10, 2026.
 
 | Time | Section |
 |---|---|

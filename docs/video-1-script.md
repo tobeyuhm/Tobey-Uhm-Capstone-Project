@@ -1,8 +1,8 @@
 # Video 1 script - How I built it with AI
 
 Limit 6:00. Target 5:20 (about 740 spoken words). Face on camera throughout; screen share where marked.
-Lines in [brackets] are directions. Lines marked PENDING must be replaced with what actually
-happened before recording. Say only what is true for you. Change any sentence that is not.
+Lines in [brackets] are directions. The AI-run and locked-test sections were filled from the
+records on December 10, 2026. Say only what is true for you. Change any sentence that is not.
 
 | Time | Section |
 |---|---|
@@ -64,9 +64,6 @@ Three. The model's fourth-quarter cash use came out at 228 million dollars. Mana
 implies 192 to 222. That is inside my tolerance but on the high side, so I disclose it. A higher
 burn makes my runway estimate conservative.
 
-[PENDING - add one check you made yourself while reviewing the package: what you looked at, what
-you found, what you changed. If you changed nothing, say what you verified by hand.]
-
 **3:25 - The AI inside the system** [share screen: app page 6]
 
 The AI component is in `src/ai_evidence.py`, function `classify_disclosures`. It sends 14
@@ -87,7 +84,9 @@ says "completed or substantially completed." Rejected. And it called 620 million
 at-the-market capacity available liquidity. That is shares Joby could sell, not cash it holds.
 Rejected.
 
-[Add one sentence on what you checked in the 10-Q yourself.]
+I read both passages in the filing myself and I agree with both rejections. Substantial
+completion does not establish that the stages are formally complete. And Joby would have to sell
+new shares to get that 620 million, which dilutes shareholders. It stays out of liquidity.
 
 **4:20 - The locked prediction** [share screen: docs/locked-changed-input.md and the GitHub commit]
 

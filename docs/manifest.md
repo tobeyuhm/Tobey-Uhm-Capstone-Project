@@ -2,9 +2,9 @@
 
 Tobey Uhm - FIN 43900 Fall 2026 - Capstone, Integrated Financial Analysis System.
 
-**Status on December 10, 2026: DRAFT.** The repository has not been pushed to GitHub yet, so the
-links below are the addresses the files will have once it is pushed to
-`https://github.com/tobeyuhm/Tobey-Uhm-Capstone-Project` on branch `main`. Cells marked TO FILL cannot
+**Status on December 10, 2026: DRAFT.** The repository is public at
+`https://github.com/tobeyuhm/Tobey-Uhm-Capstone-Project` and the links below point to branch
+`main`. Cells marked TO FILL cannot
 exist until I record the videos and tag the final commit. Replace `main` with the tag
 `capstone-submission` in every link once the tag exists, and re-check each link logged out.
 

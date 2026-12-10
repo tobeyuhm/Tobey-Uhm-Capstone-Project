@@ -57,7 +57,7 @@ Run of 2026-12-10T20:14:17Z, Python 3.13.15, Windows 11.
 | Regression: Project 1 and Project 2 results on their original data | **Pass** | `outputs/validation/validation_summary.json` |
 | Cross-component tests | **12 of 12 behave as specified** | `outputs/validation/cross_component.md` |
 | Robustness grid, 44 cells | Action unchanged in **100%** | `outputs/scenarios/robustness.json` |
-| Clean-copy run: copy the folder, delete caches, run tests, `analysis.py`, start the app, load all 7 pages | **Pass** (81 tests OK; 7 pages HTTP 200) | Done 2026-12-10 on the build machine. Not yet repeated from a fresh GitHub clone - PENDING after upload |
+| Clean-copy run: copy the folder, delete caches, run tests, `analysis.py`, start the app, load all 7 pages | **Pass** (81 tests OK; 7 pages HTTP 200) | Done 2026-12-10 on the build machine. Repeated from a fresh `git clone` of the GitHub repository on Dec. 10, 2026: 81 tests OK and `analysis.py` reproduces DEFER 0% / APPROVE. Not yet tried on a second computer |
 
 What the tests cover, by file:
 
@@ -136,7 +136,7 @@ Material uses and what happened to them:
 | 4 | The forward-return formula | Hand calculation in `tests/test_integration.py` | **Accepted** |
 | 5 | First version of the gate required my approval to count reported cash | Reported cash is a balance sheet fact, not a judgment call | **Modified**: approval is required only to open the certificate and paid-service gates |
 | 6 | Recommendation text | Compared with the engine output by `tests/test_decision_engine.py` | Investment action accepted as computed. System use set to APPROVE by me on Dec. 10, 2026 after run 4 and the locked test |
-| 7 | TOBEY: add any output of Claude that you checked, changed or rejected yourself while reviewing this package | | |
+| 7 | Guard rejections of items E01 and E08 in AI run 4, and Claude's summary of them | I read both passages in the 10-Q | **Agreed** with both rejections; my reasons are in section 6.4 |
 
 Corrections carried from earlier projects, still in force: Project 1's convergence design correction moved
 the base value from -$1.21 to $0.34 (recorded in that project's validation file); Project 2

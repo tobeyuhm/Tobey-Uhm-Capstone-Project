@@ -12,7 +12,7 @@ Last updated: December 10, 2026 (end of the build session with Claude).
 | 4 | Purdue GenAI Studio component and ten guards | Four real runs by the manual protocol on Dec. 10, 2026; run 4 (`gpt-oss:120b`) passed and is adopted; evidence state PRE_CERT |
 | 5 | Web app, 7 pages | Done; checked in a browser |
 | 6 | Tests, cross-component tests, locked experiment prepared | 81 tests pass; 12 of 12 cross-component |
-| 7 | Memo, validation record, methodology, sources, launch post, scripts, manifest | Drafted from executed output; PENDING lines marked |
+| 7 | Memo, validation record, methodology, sources, launch post, scripts, manifest | Written from executed output and reconciled to the final recommendation; manifest video rows TO FILL |
 | 8 | Locked experiment | Run once on Dec. 10, 2026 after prediction commit `4adaead` was on GitHub. Result and Tobey's diagnosis recorded |
 | 9 | Final reconciliation, audit, package | Audit done on the current state (`docs/rubric-audit.md`); final reconciliation after phase 8 |
 
@@ -24,25 +24,25 @@ Last updated: December 10, 2026 (end of the build session with Claude).
 - Portfolios: all four BIL 80% / ACWI 20%; net return 6.76%; volatility 2.21%.
 - Tests: 81 run, 0 failed. Cross-component: 12 of 12. Robustness: 44 of 44 cells unchanged.
 
+## Done on December 10, 2026
+
+- Pushed to `https://github.com/tobeyuhm/Tobey-Uhm-Capstone-Project` (public).
+- Locked prediction committed (`4adaead`), experiment run, Part B and Tobey's diagnosis recorded.
+- Four real GenAI Studio runs by the manual protocol; run 4 adopted; Tobey's review of E01 and E08 recorded.
+- System use confirmed APPROVE (bounded use) by Tobey.
+- Fresh clone from GitHub: 81 tests pass; baseline reproduces.
+
 ## What only Tobey can do (in order)
 
-1. **Read the package.** README, memo, validation record. Change anything that is not true for you.
-2. **Push to GitHub** (`docs/github-upload.md`, steps 1-3).
-3. **Locked prediction.** AI closed. Fill Part A of `docs/locked-changed-input.md`. Commit. Push.
-   Run `python locked_test.py`. Fill Part B.
-4. **Real AI run.** Put your GenAI Studio key in `.env`. Run `python tools/ai_evidence_run.py --api`
-   (or the manual protocol). Review every flagged item on page 6 of the app. Fill sections 6.3
-   and 6.4 of the validation record.
-5. **Confirm the recommendation.** Re-run `python tools/run_validation.py` and `python analysis.py`.
-   Set the final system-use word in `config/recommendation.json`. Make the memo, launch post and
-   scripts match.
-6. **Record three videos**, upload to YouTube (Unlisted or Public), correct the transcripts.
-7. **Fill the manifest**, tag `capstone-submission`, check every link logged out, submit in Brightspace.
+1. **Read the memo and the three scripts** and put them in your own words where they are not.
+2. **Delete the old repository** `tobeyuhm/Tobey-Uhm-Capstone` in its GitHub settings (it is an out-of-date copy).
+3. **Record three videos**, upload to YouTube (Unlisted or Public), correct the transcripts.
+4. **Fill the manifest**, tag `capstone-submission`, check every link logged out, submit in Brightspace.
 
 ## Open items and known weaknesses
 
 - The API route was never exercised live (no key set); all four runs used the manual protocol, which the brief allows.
-- Clean run done on a copy on the build machine, not yet from a GitHub clone on another computer.
+- Clean run done from a fresh GitHub clone on the build machine, not yet on another computer.
 - Modelled Q4 2026 cash use is at the high end of management's guidance (disclosed).
 - Standard-library web app, not Streamlit: compiled packages are blocked on the build machine.
 

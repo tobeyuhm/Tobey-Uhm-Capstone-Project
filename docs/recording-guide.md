@@ -2,8 +2,9 @@
 
 ## Before you record anything
 
-- The AI run, your review, and the locked test are done, and every PENDING line in the three
-  scripts has been replaced with what actually happened.
+- The AI run, your review and the locked test are done (December 10, 2026) and the scripts were
+  filled from those records. Read each script against the app and put it in your own words.
+- The scripts can be read in the browser while the app runs: page 7, "Documents".
 - `config/recommendation.json`, the memo and the scripts state the same two-part recommendation.
 - Read each script aloud once with a timer. Cut until you are under the target.
 

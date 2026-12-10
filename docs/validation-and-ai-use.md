@@ -225,8 +225,13 @@ is unchanged (DEFER, 0%).
 | Effect on the decision | None on the investment action. The evidence state moved from UNVERIFIED to PRE_CERT. Criterion U5 is met by run 4 |
 | What I conclude | No model was right on every passage. The smaller models could not follow the output format. The best model followed the format and still read "substantially completed" as completed and an at-the-market facility as cash. I did not loosen a guard to make a run pass; the fix that worked was a different model, and its errors were stopped by the same guards |
 
-TOBEY: add one or two sentences in your own words on what you checked in the filing for E01 and
-E08 in run 4, and whether you agree with each rejection.
+**My review of the two rejections that matter (run 4), in my own words:**
+
+E01 — Agree with rejection. The filing states that three certification stages were completed or substantially completed. I agree with the rejection because substantial completion does not establish that all three stages have been formally completed.
+
+E08 — Agree with rejection. The filing identifies $620 million in remaining equity issuance capacity. I agree with the rejection because Joby would need to sell additional shares to access these funds, potentially diluting existing shareholders. This amount should be excluded from available liquidity.
+
+*Transcription note: Tobey wrote the two paragraphs above and pasted them into the Claude session on 2026-12-10; Claude copied them word for word.*
 
 ## 7. Locked Changed-Input Record (base requirement 4)
 
